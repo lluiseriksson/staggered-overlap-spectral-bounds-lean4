@@ -1,0 +1,24 @@
+'StaggeredOverlap15.parallelogram_2' does not depend on any axioms
+'StaggeredOverlap15.hadamard_parseval_4' does not depend on any axioms
+'StaggeredOverlap15.hadamard_parseval_commutators' does not depend on any axioms
+'StaggeredOverlap15.operator_convexity_list' does not depend on any axioms
+'StaggeredOverlap15.telescoping_sos_list' does not depend on any axioms
+'StaggeredOverlap15.combes_thomas_hermitian_cancellation' does not depend on any axioms
+'StaggeredOverlap15.double_commutator_identity' does not depend on any axioms
+'StaggeredOverlap15.comm_shift_one' does not depend on any axioms
+'StaggeredOverlap15.defect_from_shift' does not depend on any axioms
+'StaggeredOverlap15.deg1_sqrt_onesided' does not depend on any axioms
+'StaggeredOverlap15.symmetric_deg1_sqrt_identity' depends on axioms: [propext]
+'StaggeredOverlap15.hoelbling_main_expansion' does not depend on any axioms
+'StaggeredOverlap15.comm_prod2_expand' does not depend on any axioms
+'StaggeredOverlap15.comm_prod2_expand_rev' does not depend on any axioms
+'StaggeredOverlap15.comm_C12_C34_sym_identity' depends on axioms: [propext]
+'StaggeredOverlap15.hoelbling_am_gm_floor_identity' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.hoelbling_am_gm_floor_nonneg' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.young_s_shift_identity' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.young_s_shift_nonneg' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.clifford_plaquette_unitarity' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.clifford_plaquette_norm_sq' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.cauchy_schwarz_2' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.cauchy_schwarz_4' depends on axioms: [propext, Quot.sound]
+'StaggeredOverlap15.psd_anticommutator_3x3_obstruction' does not depend on any axioms

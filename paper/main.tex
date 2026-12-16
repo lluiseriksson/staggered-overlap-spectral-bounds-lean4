@@ -1,0 +1,985 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\ReOp}{Re}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\so}{\mathrm{so}}
+\newcommand{\CHZ}{\mathrm{CHZ}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\Leg}{\mathrm{Leg}}
+
+\title{\bfseries Non-Commutative Spectral Theory, Sharp Admissibility Thresholds, Exact Zero-Mode Brackets, and Combes--Thomas Locality for Adams and Hoelbling Staggered Overlap Dirac Operators}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish gap-free non-commutative spectral bounds, admissibility thresholds, exact zero-mode upper brackets, and Combes--Thomas exponential locality for the staggered overlap Dirac operators built from Adams's two-flavor kernel $A_2(r, s)$ (in every even dimension $d = 2k \ge 2$) and Hoelbling's single-flavor kernel $A_1(r, s)$ ($d = 4$) on $\mathbb{Z}^d$ and finite even periodic tori for arbitrary unitary gauge groups $G \le \mathrm{U}(N)$ under the plaquette admissibility condition $\sup_p \|I - P_p\|_{\op} < \varepsilon$. First (Theorem~\ref{thm:chz-gaps}), we document four defects in the sole published analytic locality proof (Chreim, Hoelbling, and Zielinski, \emph{Phys.\ Rev.\ D} \textbf{106}, 094509 (2022)): (i) an explicit two-site test vector proves $\inf\spec(\frac{1}{2}\{V_1, V_2\}) \le -\frac{\sqrt{5}-2}{8}\sin^2(2\phi) < 0$ for every constant $\mathrm{U}(1)$ flux $\phi \in (0, \pi/2)$ (hence arbitrarily small $\varepsilon = 2\sin(\phi/2) > 0$, with exact $k = 0$ fiber minimum $(1-\sqrt{2})/4$ at $\phi = \pi/4$ and $\lambda_{\min}((V_1V_2V_3V_4)_{\mathrm{sym}}) = -1/16$ on a $4^4$ torus); (ii) $\{I + M_{12}, I + M_{34}\}$ acquires negative eigenvalues on periodic tori, and an explicit rational $3 \times 3$ positive semidefinite witness satisfies $\lambda_{\min}(XY+YX) < -1.13\,\|[X,Y]\|_{\op}$; (iii) the mass-shift bound $2r^2(1-s)(I + M^{(1)}) \ge -2r^2|1-s|$ fails by a factor of $3$ for all $s \in (1, 2)$ even at $\varepsilon = 0$; and (iv) the triangle-inequality derivation for $[M^{(1)}, a D_{\st}]$ omits the sum over $\mu \in \{1,2,3,4\}$ ($4r\varepsilon$ instead of $12r\varepsilon$). Second (Theorem~\ref{thm:primitives}), we prove three universal non-commutative $*$-algebra primitives: a $\mathbb{Z}_2 \times \mathbb{Z}_2$ Hadamard--Parseval commutator identity, an $S_d$ operator-convexity and telescoping sum-of-squares decomposition with exact inversion second moment $\sigma_d^2 = d(d-1)(9d^2-5d+10)/288$, and a symmetric degree-1 polynomial square-root decomposition with floor $\frac{3-\sqrt{2}}{2}I - \|[A,B]\|_{\op}I$, paired with a resolvent family and a Young $s$-shift inequality. Third (Theorem~\ref{thm:admissibility}), these primitives yield strictly positive gap-free admissibility thresholds for every $r > 0$ and $s \in (0, 2)$ together with sharpened upper spectral bounds (up to $2.6\times$ tighter in $4\mathrm{D}$). In $4\mathrm{D}$ at $r = 1, s = 1$, our gap-free Adams threshold $\varepsilon < 0.063528$ (rational $127/2000$) exceeds CHZ's published (unproved) $1/27$ by $1.715\times$ ($5.23\times$ at $s \in \{1/2, 3/2\}$, rational $484/10000$; $4.59\times$ and $4.68\times$ at $(1.5, 0.25)$ and $(2, 0.5)$); for Hoelbling at $s = 1$, our gap-free thresholds lie $7.7\%$ below CHZ's published unproved $1/16$ at $r = 1$ ($\varepsilon < 0.057715$, rational $577/10000$; $1.385\times$ above their sum-restored triangle value $1/24$), $7.2\%$ below at $r = 0.5$, and $17.8\%$ below at $r = 1.5$, while exceeding CHZ's published formula by $1.16\times$--$4.31\times$ at the six certified off-center parameter points of Table~\ref{tab:thresholds}. Fourth (Theorem~\ref{thm:zero-modes}), explicit $\mathrm{SU}(2^k)/\mathrm{SU}(2)$ Clifford and self-dual $\mathrm{U}(1)$ $\phi = \pi/2$ zero modes establish unconditional two-sided brackets $0.0635 < \varepsilon_*^{(2\mathrm{f})}(4,1,1) \le \sqrt{2}$ and $0.0577 < \varepsilon_*^{(1\mathrm{f})}(1,1) \le 1$. Fifth (Theorem~\ref{thm:locality}), a single-axis truncated-weight Combes--Thomas estimate via exact Hermitian-part cancellation yields the upper-bound-independent $\ell_1$ rate $\frac{1}{d}\log(1 + \sqrt{u}/(1+r))$, strictly dominating both CHZ and sharpened Legendre $\ell_1$ rates, together with Lipschitz continuity and topological index stability. Twenty-four audited algebraic and matrix theorems are machine-checked in pure-\texttt{Init} Lean~4.36.0 alongside an AST-audited zero-float rational verifier, an 85-digit \texttt{mpmath.iv} interval audit, and finite-lattice tests at \url{https://github.com/lluiseriksson/staggered-overlap-spectral-bounds-lean4} (\texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}\label{sec:intro}
+
+Staggered overlap Dirac operators, introduced by Adams~\cite{Adams2010,Adams2011} in a two-flavor formulation and extended to single-flavor realizations by Hoelbling~\cite{Hoelbling2011} and Hoelbling--Zielinski~\cite{HoelblingZielinski2016}, combine the reduced computational cost of staggered (Kogut--Susskind) fermions with exact lattice chiral symmetry via the staggered Ginsparg--Wilson relation~\cite{GinspargWilson1982,Neuberger1998,Adams2010}. Like Neuberger's Wilson-based overlap operator~\cite{Neuberger1998}, the staggered overlap operator
+\begin{equation}\label{eq:Dso-def}
+D_{\so} := \frac{1}{a}\!\left(I + A (A^\dagger A)^{-1/2}\right)
+\end{equation}
+is not ultralocal because of the inverse square root $(A^\dagger A)^{-1/2}$. Establishing exponential locality, gauge-covariant smoothness, and invariance of the topological index requires deterministic, gauge-background-uniform spectral enclosures
+\begin{equation}\label{eq:spectral-enclosure}
+0 < u \le A^\dagger A \le v < \infty
+\end{equation}
+under a local plaquette admissibility condition $\sup_p \|I - P_p\|_{\op} < \varepsilon$ in the spirit of Hern\'andez--Jansen--L\"uscher~\cite{HJL1999} and Neuberger~\cite{Neuberger2000}.
+
+The sole published analytic proof of~\eqref{eq:spectral-enclosure} and exponential locality for both Adams's two-flavor kernel $A_2(r,s)$ and Hoelbling's single-flavor kernel $A_1(r,s)$ is due to Chreim, Hoelbling, and Zielinski (hereafter CHZ)~\cite{CHZ2022}. They reported admissibility bounds
+\begin{align}
+\varepsilon_{\CHZ}^{(2\mathrm{f})}(r,s) &= \begin{cases}
+\dfrac{r^2(1 - |1-s|)^2}{6 + 12r + 9r^2}, & 0 < r \le 1, \\[8pt]
+\dfrac{(1 - |1-s|)^2}{15 + 12r}, & r > 1,
+\end{cases} \label{eq:chz-2f} \\
+\varepsilon_{\CHZ}^{(1\mathrm{f})}(r,s) &= \begin{cases}
+\dfrac{r^2(1 - |1-s|)^2}{6 + 4r + 6r^2}, & 0 < r \le 1, \\[8pt]
+\dfrac{(1 - |1-s|)^2}{12 + 4r}, & r > 1,
+\end{cases} \label{eq:chz-1f}
+\end{align}
+yielding $\varepsilon_{\CHZ}^{(2\mathrm{f})}(1,1) = 1/27 \approx 0.03704$ and $\varepsilon_{\CHZ}^{(1\mathrm{f})}(1,1) = 1/16 = 0.0625$, followed by a Legendre-polynomial locality estimate with exponential rate $\xi_{\CHZ}^{-1} = \frac{1}{2\ell a}\log\frac{\sqrt{v}+\sqrt{u}}{\sqrt{v}-\sqrt{u}}$ ($\ell = 4$ for $A_2$, $\ell = 2$ for $A_1$).
+
+A rigorous operator-theoretic audit reveals that the proof in~\cite{CHZ2022} is mathematically incomplete at four distinct points:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item In the two-flavor proof (\cite[Eqs.~(3.32)--(3.33)]{CHZ2022}), products of non-commuting negative semidefinite operators $V_\mu = a^2\nabla_\mu^2 = C_\mu^2 - I$ are asserted to be positive semidefinite ($V_\mu V_\nu \ge 0$, $(V_1V_2V_3V_4)_{\mathrm{sym}} \ge 0$, and $V_\mu V_\nu(V_\alpha + I) \ge 0$). In non-trivial gauge fields, $[V_\mu, V_\nu] \neq 0$, and every one of these inequalities fails; in particular, $\frac{1}{2}\{V_1, V_2\}$ acquires strictly negative eigenvalues for arbitrarily small $\varepsilon > 0$, including strictly inside $\varepsilon < 1/27$.
+\item In the single-flavor proof (\cite[Eq.~(3.46)]{CHZ2022}), both $\{I + M_{12}, I + M_{34}\} \ge 0$ and $\{V_1, V_2\} + \{V_3, V_4\} \ge 0$ are assumed without justification. Because $[M_{12}, M_{34}] \neq 0$, $\{I + M_{12}, I + M_{34}\}$ fails to be positive semidefinite on periodic $\mathrm{U}(1)$ tori; moreover, because $t \mapsto \sqrt{t}$ fails to be commutator-Lipschitz on $[0, 2]$~\cite{Farforovskaya1972,Kittaneh1985}, we exhibit an explicit rational $3 \times 3$ positive semidefinite witness $0 \le X, Y \le 2I$ with $\lambda_{\min}(XY+YX)/\|[X,Y]\|_{\op} < -1.13 < -1$, preventing any naive $-\|[M_{12}, M_{34}]\|_{\op}$ patch.
+\item In the single-flavor $s$-dependence (\cite[Eq.~(3.48)]{CHZ2022}), the step $2r^2(1-s)(I + M^{(1)}) \ge -2r^2|1-s|$ is deduced from $I + M^{(1)} \ge -I$. For every $s \in (1,2)$, $1 - s < 0$, so minimizing $(1-s)(I+M^{(1)})$ requires the \emph{upper} bound $I + M^{(1)} \le 3I$, giving $-6r^2(s-1)$ rather than $-2r^2(s-1)$: a factor-of-$3$ violation even on the free lattice ($\varepsilon = 0$).
+\item In the single-flavor cross commutator (\cite[Eqs.~(3.52)--(3.56)]{CHZ2022}), the triangle bound for a single coordinate $\mu$ is not summed over $\mu \in \{1,2,3,4\}$. Summing~\cite[Eq.~(3.53)]{CHZ2022} over $\mu = 1,2,3,4$ yields $(1+1+2+2)\varepsilon = 6\varepsilon$ for $[M_{12}, D_{\st}]$ and $6\varepsilon$ for $[M_{34}, D_{\st}]$, totaling $12r\varepsilon$ rather than $4r\varepsilon$ (an omitted summation in their derivation that alone would change their denominator from $6+4+6=16$ to $6+12+6=24$).
+\end{enumerate}
+
+The purpose of this paper is to close all four gaps with a completely self-contained, non-commutative operator-algebraic framework that simultaneously \emph{sharpens} the resulting admissibility thresholds, establishes matching exact zero-mode upper bounds, and strictly improves the exponential locality rate uniformly over the entire admissible domain.
+
+\subsection{Setup and Notation}\label{sec:setup}
+
+Let $\Lambda$ denote either the infinite even-dimensional hypercubic lattice $\mathbb{Z}^d$ ($d = 2k \ge 2$) or a finite even periodic torus $(\mathbb{Z}/L_1\mathbb{Z}) \times \dots \times (\mathbb{Z}/L_d\mathbb{Z})$ with every $L_\mu \in 2\mathbb{Z}_{\ge 1}$. Let $G \le \mathrm{U}(N)$ be any closed subgroup of unitary $N \times N$ matrices, and let $U = \{U_\mu(x) \in G : x \in \Lambda,\; \mu \in \{1,\dots,d\}\}$ be a lattice gauge configuration. All operators act on the Hilbert space $\mathcal{H} = \ell^2(\Lambda; \mathbb{C}^N)$ with standard inner product $\langle \psi, \phi \rangle = \sum_{x \in \Lambda} \psi(x)^\dagger \phi(x)$ and operator norm $\|B\|_{\op} = \sup_{\|\psi\|=1} \|B\psi\|$. We set the lattice spacing $a = 1$ throughout (restoring $a$ explicitly when comparing with~\cite{CHZ2022}).
+
+Define the unitary forward and backward covariant shift operators $T_\mu^+, T_\mu^- \in \mathcal{B}(\mathcal{H})$ by
+\begin{equation}\label{eq:T-def}
+(T_\mu^+ \psi)(x) := U_\mu(x) \psi(x + \hat{\mu}), \qquad (T_\mu^- \psi)(x) := (T_\mu^+)^\dagger \psi(x) = U_\mu(x - \hat{\mu})^\dagger \psi(x - \hat{\mu}),
+\end{equation}
+and the Hermitian cosine and sine covariant hopping operators
+\begin{equation}\label{eq:CS-def}
+C_\mu := \frac{1}{2}(T_\mu^+ + T_\mu^-), \qquad S_\mu := \frac{1}{2i}(T_\mu^+ - T_\mu^-) = -i \nabla_\mu, \qquad \nabla_\mu := \frac{1}{2}(T_\mu^+ - T_\mu^-).
+\end{equation}
+Because $T_\mu^+ T_\mu^- = T_\mu^- T_\mu^+ = I$, the operators $C_\mu$ and $S_\mu$ are bounded self-adjoint contractions ($\|C_\mu\|_{\op} \le 1$, $\|S_\mu\|_{\op} \le 1$) satisfying the exact Pythagorean identity
+\begin{equation}\label{eq:pythag}
+C_\mu^2 + S_\mu^2 = I, \qquad V_\mu := \nabla_\mu^2 = -S_\mu^2 = C_\mu^2 - I \le 0, \qquad \mu \in \{1,\dots,d\}.
+\end{equation}
+For $\mu \neq \nu$, the four oriented plaquette operators based at $x$ are $P_{\mu\nu} = T_\mu^+ T_\nu^+ T_\mu^- T_\nu^-$, $P_{(-\mu)\nu} = T_\mu^- T_\nu^+ T_\mu^+ T_\nu^-$, $P_{\mu(-\nu)} = T_\mu^+ T_\nu^- T_\mu^- T_\nu^+$, and $P_{(-\mu)(-\nu)} = T_\mu^- T_\nu^- T_\mu^+ T_\nu^+$. Each is a unitary multiplication operator on $\mathcal{H}$. The plaquette admissibility condition with parameter $\varepsilon \ge 0$ is
+\begin{equation}\label{eq:adm}
+\sup_{1 \le \mu < \nu \le d} \sup_{x \in \Lambda} \|I - P_{\mu\nu}(x)\|_{\op} \le \varepsilon \quad (\text{or } < \varepsilon),
+\end{equation}
+which matches the spectral-norm normalization $\|1 - P\|_2 < \varepsilon$ of~\cite[Eqs.~(2.19)--(2.20), (3.27)]{CHZ2022} verbatim.
+Note that $\|I - P_{(\pm\mu)(\pm\nu)}\|_{\op} \le \varepsilon$ holds for all four orientations because $P_{(-\mu)\nu}$, $P_{\mu(-\nu)}$, and $P_{(-\mu)(-\nu)}$ are unitarily conjugate to $P_{\mu\nu}$ or $P_{\mu\nu}^\dagger$ at shifted basepoints, so for all $\sigma_1, \sigma_2 \in \{+, -\}$ and $\mu \neq \nu$,
+\begin{equation}\label{eq:T-comm-bound}
+\big\|[T_\mu^{\sigma_1}, T_\nu^{\sigma_2}]\big\|_{\op} = \big\|T_\mu^{\sigma_1} T_\nu^{\sigma_2}(I - P_{(-\sigma_2\nu)(-\sigma_1\mu)})\big\|_{\op} \le \varepsilon.
+\end{equation}
+
+Define the diagonal staggered sign operators on $\mathcal{H}$ (well-defined on $\Lambda$ because every $L_\mu$ is even):
+\begin{align}
+(\eta_\mu \psi)(x) &:= (-1)^{\sum_{\nu < \mu} x_\nu} \psi(x), \qquad (\epsilon \psi)(x) := (-1)^{\sum_{\nu=1}^d x_\nu} \psi(x), \label{eq:eta-def}\\
+\eta_{d+1} &:= \eta_1 \eta_2 \cdots \eta_d, \qquad \chi_d := \epsilon \eta_{d+1}, \qquad (\eta_{\mu\nu}\psi)(x) := (-1)^{\sum_{\rho=\mu+1}^\nu x_\rho}\psi(x) \;\; (\mu < \nu). \nonumber
+\end{align}
+An elementary count shows $\chi_d(x) = (-1)^{x_2 + x_4 + \dots + x_d}$ whenever $d = 2k$ is even (each odd index $2j-1$ carries exponent $1 + (d - (2j-1)) = 2(k-j+1)$, which is even, while each even index $2j$ carries odd exponent $1 + (d - 2j)$). In particular, for $d = 4$, $\eta_{12}(x) = (-1)^{x_2}$, $\eta_{34}(x) = (-1)^{x_4}$, and $\chi_4(x) = (-1)^{x_2+x_4} = \eta_{12}(x)\eta_{34}(x)$.
+
+The massless staggered Dirac operator is the anti-Hermitian operator
+\begin{equation}\label{eq:Dst-def}
+D_{\st} := \sum_{\mu=1}^d \eta_\mu \nabla_\mu = i \sum_{\mu=1}^d \eta_\mu S_\mu, \qquad D_{\st}^\dagger = -D_{\st}.
+\end{equation}
+For every even $d = 2k \ge 2$, define the symmetrized $d$-hop operator $C$ and Adams's Hermitian two-flavor taste-splitting operator $M_d^{(2)}$ uniformly by
+\begin{equation}\label{eq:M2-def}
+C := \frac{1}{d!} \sum_{\pi \in S_d} B_\pi, \qquad B_\pi := C_{\pi(1)} C_{\pi(2)} \cdots C_{\pi(d)}, \qquad M_d^{(2)} := (-i)^k \, \chi_d C.
+\end{equation}
+In $d = 4$ ($k = 2$), $(-i)^2 = -1$, so $M_4^{(2)} = -\chi_4 C = -\epsilon \eta_5 C$, and $-M_4^{(2)} = \epsilon \eta_5 C$ matches~\cite[Eq.~(2.10)]{CHZ2022} verbatim. In $d = 2$ ($k = 1$), $M_2^{(2)} = -i \chi_2 C_{12} = -i \eta_{12} C_{12}$. Because $C$ shifts every even coordinate $x_2, x_4, \dots, x_d$ by $\pm 1$, $C \chi_d = (-1)^k \chi_d C$, so $M_d^{(2)}$ is always Hermitian:
+\begin{equation}\label{eq:M2-herm}
+(M_d^{(2)})^\dagger = ((-i)^k \chi_d C)^\dagger = i^k C \chi_d = i^k (-1)^k \chi_d C = (-i)^k \chi_d C = M_d^{(2)}, \qquad \|M_d^{(2)}\|_{\op} \le 1.
+\end{equation}
+For $d = 4$, Hoelbling's Hermitian single-flavor taste-splitting operator~\cite{Hoelbling2011,CHZ2022} is
+\begin{equation}\label{eq:M1-def}
+M^{(1)} := M_{12} + M_{34}, \qquad M_{12} := i \eta_{12} C_{12}, \qquad M_{34} := i \eta_{34} C_{34}, \qquad C_{\mu\nu} := \frac{1}{2}(C_\mu C_\nu + C_\nu C_\mu).
+\end{equation}
+Since $C_{12}\eta_{12} = -\eta_{12}C_{12}$ and $C_{34}\eta_{34} = -\eta_{34}C_{34}$, both $M_{12}$ and $M_{34}$ are Hermitian contractions ($\|M_{12}\|_{\op} \le 1$, $\|M_{34}\|_{\op} \le 1$, $\|M^{(1)}\|_{\op} \le 2$).
+
+For Wilson parameter $r > 0$ and negative mass parameter $s \in (0,2)$, the Adams two-flavor kernel ($d = 2k \ge 2$) and Hoelbling single-flavor kernel ($d = 4$) are
+\begin{align}
+A_2(r, s) &:= D_{\st} + r\big((1 - s)I + M_d^{(2)}\big) \quad \text{(in } d = 4,\;\; D_{\st} + r((1-s)I - \epsilon\eta_5 C)\text{)}, \label{eq:A2-def}\\
+A_1(r, s) &:= D_{\st} + r\big((2 - s)I + M^{(1)}\big). \label{eq:A1-def}
+\end{align}
+Because $\epsilon D_{\st} \epsilon = -D_{\st} = D_{\st}^\dagger$ and $\epsilon$ commutes with $M_d^{(2)}$ (even $d$-hop) and $M^{(1)}$ (even $2$-hop), both kernels are $\epsilon$-Hermitian:
+\begin{equation}\label{eq:eps-herm}
+H_j(r,s) := \epsilon A_j(r,s) = H_j(r,s)^\dagger, \qquad H_j(r,s)^2 = A_j(r,s)^\dagger A_j(r,s), \qquad j \in \{1, 2\}.
+\end{equation}
+Consequently, whenever $A_j^\dagger A_j \ge u I > 0$, the overlap operator $D_{\so} = I + A_j(A_j^\dagger A_j)^{-1/2} = I + \epsilon \sgn(H_j)$ satisfies the exact staggered Ginsparg--Wilson relation $\epsilon D_{\so} + D_{\so} \epsilon = D_{\so} \epsilon D_{\so}$ and has a well-defined integer topological index $\ind(D_{\so}) = -\frac{1}{2}\Tr(\sgn H_j)$ on every finite even torus~\cite{Adams2010}.
+
+\subsection{Statement of Main Results}\label{sec:results}
+
+We organize our results into five interlocked theorems.
+
+\begin{theorem}[Counterexamples to Intermediate Steps of Chreim--Hoelbling--Zielinski~\cite{CHZ2022}]\label{thm:chz-gaps}
+Four intermediate steps in~\cite{CHZ2022} fail as stated:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \textbf{Failure of non-commuting $V_\mu$ positivity for arbitrarily small $\varepsilon > 0$ (\cite[Eqs.~(3.32)--(3.33), (3.46)]{CHZ2022}):}
+For every constant $\mathrm{U}(1)$ magnetic flux $\phi \in (0, \pi/2)$ on $\mathbb{Z}^2$, or on the $2q$-dimensional $k = 0$ magnetic Bloch fiber with $\phi = 2\pi/q$ for any even integer $q \ge 6$ ($\varepsilon = 2\sin(\phi/2) \in (0, \sqrt{2})$), an explicit two-site test vector (and finite-support Weyl sequence on $\mathbb{Z}^2$) proves
+\begin{equation}\label{eq:2site-neg}
+\inf\spec\!\left(\frac{1}{2}\{V_1, V_2\}\right) \le -\frac{\sqrt{5} - 2}{8}\sin^2(2\phi) < 0,
+\end{equation}
+establishing strictly negative spectrum for arbitrarily small $\varepsilon > 0$ (including strictly inside $\varepsilon < 1/27$, with numerical $\lambda_{\min} = -5.526 \times 10^{-4}$ on the $q = 200$ fiber, $\varepsilon = 0.0314146$). On the $q = 8$ ($k = 0$, $\phi = \pi/4$, $\varepsilon = \sqrt{2-\sqrt{2}}$) Bloch fiber, $\lambda_{\min}(\frac{1}{2}\{V_1, V_2\}) = (1-\sqrt{2})/4 \approx -0.103553$ (exact). On the $4^4$ periodic $\mathrm{U}(1)$ torus with self-dual flux $\phi_{12} = \phi_{34} = \pi/4$ ($2$ flux quanta per plane, $\varepsilon = 0.765367$), $\lambda_{\min}(\sum_{\mu\neq\nu} V_\mu V_\nu) = -0.242641 < 0$, $\lambda_{\min}((V_1V_2V_3V_4)_{\mathrm{sym}}) = -1/16 < 0$, and $\lambda_{\min}(\Herm\sum_{\mu,\nu,\alpha\text{ distinct}} V_\mu V_\nu(V_\alpha + I)) = -0.121320 < 0$.
+\item \textbf{Failure of $\{I + M_{12}, I + M_{34}\} \ge 0$ and $3 \times 3$ PSD anticommutator obstruction (\cite[Eq.~(3.46)]{CHZ2022}):}
+On the $4^4$ periodic $\mathrm{U}(1)$ torus with cross-plane fluxes $\phi_{13} = \phi_{14} = \phi_{23} = \phi_{24} = \pi/8$ ($\varepsilon = 0.390181$), $\lambda_{\min}(\{I + M_{12}, I + M_{34}\}) = -0.093070 < 0$. Furthermore, the explicit rational $3 \times 3$ positive semidefinite matrices $0 \le X, Y \le 2I$ given by $X = \diag(0, 1/1600, 1)$ and $Y = V^T V$ with $V = \bigl[\begin{smallmatrix}1 & -1/100 & -1/165000 \\ 0 & 1/55 & -1/3000\end{smallmatrix}\bigr]$ satisfy
+\begin{equation}\label{eq:3x3-obstruction}
+\lambda_{\min}(XY + YX) < -1.13\,\|[X, Y]\|_{\op} < -\|[X, Y]\|_{\op}
+\end{equation}
+(numerically $-1.13135\,\|[X, Y]\|_{\op}$), ruling out any naive $-\|[M_{12}, M_{34}]\|_{\op}$ rescue of~\cite[Eq.~(3.46)]{CHZ2022}.
+\item \textbf{Free-field violation of the single-flavor mass-shift inequality (\cite[Eq.~(3.48)]{CHZ2022}):}
+At $\varepsilon = 0$ (zero gauge field), $r > 0$, and any $s \in (1, 2)$, the operator $I + M^{(1)}$ has eigenvalue $+3$ on an explicit $2$-periodic taste state, so $2r^2(1-s)(I+M^{(1)})$ has eigenvalue $-6r^2(s-1) < -2r^2(s-1) = -2r^2|1-s|$, violating~\cite[Eq.~(3.48)]{CHZ2022} by an exact factor of $3$.
+\item \textbf{Omitted coordinate sum in the single-flavor triangle bound (\cite[Eqs.~(3.52)--(3.56)]{CHZ2022}):}
+Summing~\cite[Eq.~(3.53)]{CHZ2022} over $\mu \in \{1,2,3,4\}$ yields $(1+1+2+2)\varepsilon = 6\varepsilon$ for $[M_{12}, D_{\st}]$ and $(2+2+1+1)\varepsilon = 6\varepsilon$ for $[M_{34}, D_{\st}]$, giving $12r\varepsilon$ rather than the reported $4r\varepsilon$ (an omitted summation of a factor of $3$ in their derivation).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Three Universal Non-Commutative Operator Primitives]\label{thm:primitives}
+Let $\mathcal{R}$ be any complex unital $*$-algebra (in particular $\mathcal{B}(\mathcal{H})$), and write $|Z|^2 := Z^\dagger Z$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \textbf{$\mathbb{Z}_2 \times \mathbb{Z}_2$ Hadamard--Parseval Commutator Identity:}
+For any $T_1, T_2 \in \mathcal{R}$ with $C_k = \frac{1}{2}(T_k + T_k^\dagger)$ and $S_k = \frac{1}{2i}(T_k - T_k^\dagger)$,
+\begin{equation}\label{eq:HP-id}
+|[C_1, C_2]|^2 + |[S_1, S_2]|^2 + |[C_1, S_2]|^2 + |[S_1, C_2]|^2
+= \frac{1}{4}\sum_{\sigma_1,\sigma_2 \in \{+,-\}} \big|[T_1^{\sigma_1}, T_2^{\sigma_2}]\big|^2.
+\end{equation}
+In particular, under~\eqref{eq:adm}, for every $\mu \neq \nu$, every unit vector $\psi \in \mathcal{H}$, and any weights $w_1, w_2, w_3, w_4 \ge 0$,
+\begin{equation}\label{eq:HP-cs}
+w_1\|[C_\mu, C_\nu]\psi\| + w_2\|[S_\mu, S_\nu]\psi\| + w_3\|[C_\mu, S_\nu]\psi\| + w_4\|[S_\mu, C_\nu]\psi\|
+\le \sqrt{w_1^2 + w_2^2 + w_3^2 + w_4^2}\;\varepsilon.
+\end{equation}
+\item \textbf{$S_d$ Operator-Convexity and Non-Commutative Telescoping Sum-of-Squares:}
+For $C = \frac{1}{d!}\sum_{\pi \in S_d} B_\pi$ with $B_\pi = C_{\pi(1)}\cdots C_{\pi(d)}$ and $W_{\pi,k} := C_{\pi(k+1)}\cdots C_{\pi(d)}$ ($W_{\pi,d} := I$),
+\begin{align}
+C^2 &= \frac{1}{d!}\sum_{\pi \in S_d} B_\pi^\dagger B_\pi - \frac{1}{2(d!)^2}\sum_{\pi,\sigma \in S_d} |B_\pi - B_\sigma|^2
+\;\ge\; \frac{1}{d!}\sum_{\pi \in S_d} B_\pi^\dagger B_\pi - \sigma_d^2 \varepsilon^2 I, \label{eq:op-conv}\\
+I - B_\pi^\dagger B_\pi &= \sum_{k=1}^d W_{\pi,k}^\dagger S_{\pi(k)}^2 W_{\pi,k} \qquad (\forall \pi \in S_d), \label{eq:telesc}
+\end{align}
+where the exact half mean-squared inversion number of $S_d$ is
+\begin{equation}\label{eq:sigma-d}
+\sigma_d^2 := \frac{1}{2\,d!}\sum_{\tau \in S_d} \inv(\tau)^2 = \frac{d(d-1)(9d^2 - 5d + 10)}{288}
+\qquad \Big(\sigma_2^2 = \tfrac{1}{4},\;\; \sigma_4^2 = \tfrac{67}{12},\;\; \sigma_6^2 = \tfrac{95}{3}\Big).
+\end{equation}
+\item \textbf{Symmetric Degree-1 Polynomial Square-Root Decomposition and Resolvent Family:}
+For any self-adjoint contractions $A, B \in \mathcal{B}(\mathcal{H})$ ($\|A\|_{\op}, \|B\|_{\op} \le 1$) with $X := I + A$, $Y := I + B$, $\Delta_A := I - A^2 \ge 0$, and $\Delta_B := I - B^2 \ge 0$,
+\begin{align}
+(I + A + B)^2 + \Delta_A + \Delta_B &= I + \{X, Y\}, \label{eq:ho-expand}\\
+\{X, Y\} &= \frac{1}{2}(X Y X + Y X Y) + \frac{1}{4}[A - B, [A, B]] \nonumber\\
+&\quad + \frac{1}{4}\big(\{\Delta_A, Y\} + \{\Delta_B, X\}\big). \label{eq:deg1-sqrt}
+\end{align}
+Consequently, for every unit vector $\psi \in \mathcal{H}$,
+\begin{equation}\label{eq:deg1-floor}
+\langle \psi, \big((I + A + B)^2 + \Delta_A + \Delta_B\big)\psi \rangle
+\ge \frac{3 - \sqrt{2}}{2} - \frac{1}{2}\|(A - B)\psi\|\,\|[A, B]\psi\|
+\ge \frac{3 - \sqrt{2}}{2} - \|[A, B]\|_{\op}.
+\end{equation}
+Moreover, for every $\mu > 0$, the exact resolvent representation of $(X + \mu I)^{1/2}$ gives
+\begin{equation}\label{eq:resolvent-floor}
+\{X, Y\} \ge -\!\left(4\mu + \frac{\sqrt{2+\mu} - \sqrt{\mu}}{2\sqrt{\mu}}\,\|[A, B]\|_{\op}\right) I,
+\end{equation}
+whose right-hand side converges to $0$ as $\|[A, B]\|_{\op} \to 0$ (scaling as $-O(\|[A,B]\|_{\op}^{2/3})$ upon optimizing over $\mu > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Gap-Free Spectral Bounds and Sharpened Admissibility Thresholds for All $r > 0$, $s \in (0, 2)$]\label{thm:admissibility}
+Let $d = 2k \ge 2$, $r > 0$, $s \in (0,2)$, set $a := |1 - s| \in [0, 1)$ and $n_d := \binom{d}{2}$, and let $U$ satisfy~\eqref{eq:adm}. For any Young parameter $\lambda \in (0, 1)$ (or $\lambda = 0$ when $s = 1$), define the effective coupling weight and Young mass penalty
+\begin{equation}\label{eq:w-py-def}
+w(r, \lambda) := \min\!\big(1,\; r^2(1 - \lambda)\big) \in (0, 1], \qquad
+P_{\mathrm{Y}}(r, s, \lambda) := \begin{cases} 0, & s = 1, \\ r^2(\lambda^{-1} - 1)\,a^2, & s \neq 1. \end{cases}
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \textbf{Adams two-flavor lower bound (all even $d = 2k \ge 2$, all $r > 0$, all $s \in (0, 2)$):}
+Define $Q_2 := \frac{1}{2}$ and $Q_d := \sigma_d^2 + \frac{(d-1)d(2d-1)}{6}$ for $d \ge 4$ ($Q_4 = \frac{235}{12}$, $Q_6 = \frac{260}{3}$). For $X \in [0, d]$ and $w \in (0, 1]$, set $u_X := \sqrt{X/d}$, $c_X := \sqrt{1 - X/d}$, and
+\begin{align}
+E_2^{(2\mathrm{f})}(r, w, X; \varepsilon) &:= \varepsilon\sqrt{1 + 2(r c_X + w u_X)^2}, \qquad \widetilde{E}_2^{(2\mathrm{f})}(r, X; \varepsilon) := \varepsilon\sqrt{1 + 2 r^2 c_X^2}, \nonumber\\
+E_d^{(2\mathrm{f})}(r, w, X; \varepsilon) &:= \Big[w (d-2)(d-1) u_X c_X \nonumber\\
+&\qquad + n_d\sqrt{1 + 2\Big(\tfrac{2}{d} r c_X + \tfrac{2}{d} w u_X\Big)^2} + n_d \kappa_d r c_X^2\Big]\varepsilon \quad (d \ge 4), \nonumber\\
+\widetilde{E}_d^{(2\mathrm{f})}(r, X; \varepsilon) &:= n_d\Big[\sqrt{1 + 2\Big(\tfrac{2}{d} r c_X\Big)^2} + \kappa_d r c_X^2\Big]\varepsilon \quad (d \ge 4), \label{eq:Ed-2f}
+\end{align}
+where $\kappa_d := \frac{2}{d}\frac{(d-2)\sqrt{2} + 2}{d-1} + \frac{2(d-4)}{d}$ ($\kappa_4 = \frac{\sqrt{2}+1}{3}$, $\kappa_6 = \frac{4\sqrt{2}+12}{15}$). With $w = w(r, \lambda)$ and $P_{\mathrm{Y}} = P_{\mathrm{Y}}(r, s, \lambda)$, set
+\begin{align}
+u_{2\mathrm{f}}^{\mathrm{Y}}(d, r, s; \varepsilon, \lambda) &:= \inf_{X \in [0, d]} \max\!\Big\{w(1 - Q_d \varepsilon^2) + (1 - w) X - P_{\mathrm{Y}} - E_d^{(2\mathrm{f})}(r, w, X; \varepsilon), \nonumber\\
+&\qquad\qquad\qquad X - \widetilde{E}_d^{(2\mathrm{f})}(r, X; \varepsilon)\Big\}, \label{eq:u2f}
+\end{align}
+and write $u_{2\mathrm{f}}(d, r, 1; \varepsilon) := u_{2\mathrm{f}}^{\mathrm{Y}}(d, r, 1; \varepsilon, 0)$. Then
+\begin{equation}\label{eq:A2-lb}
+A_2(r, s)^\dagger A_2(r, s) \ge \max\!\left\{\Big(\sqrt{u_{2\mathrm{f}}(d, r, 1; \varepsilon)_+} - r a\Big)_+^2,\;\; \sup_{\lambda \in (0, 1)} u_{2\mathrm{f}}^{\mathrm{Y}}(d, r, s; \varepsilon, \lambda)_+\right\} I.
+\end{equation}
+Choosing $\lambda_* := \max(a, 1 - r^{-2}) \in [0, 1)$ (with $\lambda_* = 0$ when $s = 1$ and $r \le 1$, covered by the $\lambda = 0$ convention in~\eqref{eq:w-py-def}) gives $\lim_{\varepsilon \to 0^+} u_{2\mathrm{f}}^{\mathrm{Y}}(d, r, s; \varepsilon, \lambda_*) = u_{\mathrm{free}}(r, s) > 0$, where $u_{\mathrm{free}}(r, s) := r^2(1 - a)^2$ if $r^2(1 - a) \le 1$ and $u_{\mathrm{free}}(r, s) := 1 - \frac{r^2 a^2}{r^2 - 1}$ if $r^2(1 - a) > 1$; hence~\eqref{eq:A2-lb} proves a strictly positive admissibility threshold for \emph{every} $r > 0$ and \emph{every} $s \in (0, 2)$. At $r = 1, s = 1$, exact zero-float rational arithmetic (\texttt{src/exact\_certificates.py}) certifies $\varepsilon \le 127/2000 = 0.0635$ in $d = 4$ and $\varepsilon \le 41/100 = 0.41$ in $d = 2$, and $\varepsilon \le 484/10000 = 0.0484$ at $d = 4, r = 1, s \in \{1/2, 3/2\}$; 85-digit interval arithmetic (\texttt{src/interval\_audit.py}, Table~\ref{tab:thresholds}) refines these to $\varepsilon < 0.063528$ ($1.715\times$ CHZ's published unproved $1/27$) in $d = 4$, $\varepsilon < 0.414353$ in $d = 2$, $\varepsilon < 0.023970$ in $d = 6$, $\varepsilon < 0.048450$ ($5.23\times$ CHZ's $1/108$) at $s \in \{1/2, 3/2\}$, and $\varepsilon < 0.008686$ ($4.59\times$ CHZ) and $\varepsilon < 0.029990$ ($4.68\times$ CHZ) at $(r, s) = (1.5, 0.25)$ and $(2.0, 0.5)$.
+\item \textbf{Hoelbling single-flavor lower bound ($d = 4$, all $r > 0$, all $s \in (0,2)$):}
+With $c_0 := \frac{3 - \sqrt{2}}{2}$, $u_X := \sqrt{X/4}$, $c_X := \sqrt{1 - X/4}$, $w = w(r, \lambda)$, and $P_{\mathrm{Y}} = P_{\mathrm{Y}}(r, s, \lambda)$, define
+\begin{align}
+u_{1\mathrm{f}}^{\mathrm{poly}}(r, s; \varepsilon, \lambda) &:= \inf_{X \in [0, 4]} \max\!\Big\{w(c_0 - \varepsilon^2) + (1 - w) X - P_{\mathrm{Y}} - E_{\mathrm{poly}}^{(1\mathrm{f})}(r, w, X; \varepsilon), \nonumber\\
+&\qquad\qquad\qquad X - 6\varepsilon\sqrt{1 + 2 r^2 c_X^2}\Big\}, \nonumber\\
+E_{\mathrm{poly}}^{(1\mathrm{f})}(r, w, X; \varepsilon) &:= \Big[2\sqrt{1 + 2(r c_X + w u_X)^2} \nonumber\\
+&\qquad + 4\sqrt{1 + 2 r^2 c_X^2 + \tfrac{1}{16} w^2 c_X^2} + 3 w c_X^2\Big]\varepsilon, \label{eq:u1f-poly}
+\end{align}
+and, for any $\mu > 0$,
+\begin{align}
+u_{1\mathrm{f}}^{\mathrm{res}}(r, s; \varepsilon, \mu, \lambda) &:= \inf_{X \in [0, 4]} \max\!\Big\{w\Big(1 - \varepsilon^2 - 4\mu - 2\tfrac{\sqrt{2+\mu}-\sqrt{\mu}}{\sqrt{\mu}}\varepsilon\Big) + (1 - w)X - P_{\mathrm{Y}} \nonumber\\
+&\qquad\qquad - \Big(2\sqrt{1 + 2(r c_X + w u_X)^2} + 4\sqrt{1 + 2 r^2 c_X^2}\Big)\varepsilon,\nonumber\\
+&\qquad\qquad X - 6\varepsilon\sqrt{1 + 2 r^2 c_X^2}\Big\}. \label{eq:u1f-res}
+\end{align}
+Setting $u_{1\mathrm{f}}^{\mathrm{Y}}(r, s; \varepsilon) := \max\big\{\sup_{\lambda \in (0, 1)} u_{1\mathrm{f}}^{\mathrm{poly}}(r, s; \varepsilon, \lambda),\; \sup_{\mu > 0,\; \lambda \in (0, 1)} u_{1\mathrm{f}}^{\mathrm{res}}(r, s; \varepsilon, \mu, \lambda)\big\}$ and $u_{1\mathrm{f}}(r, 1; \varepsilon) := \max\{u_{1\mathrm{f}}^{\mathrm{poly}}(r, 1; \varepsilon, 0),\; \sup_{\mu > 0} u_{1\mathrm{f}}^{\mathrm{res}}(r, 1; \varepsilon, \mu, 0)\}$, we have
+\begin{equation}\label{eq:A1-lb}
+A_1(r, s)^\dagger A_1(r, s) \ge \max\!\left\{\Big(\sqrt{u_{1\mathrm{f}}(r, 1; \varepsilon)_+} - r a\Big)_+^2,\;\; u_{1\mathrm{f}}^{\mathrm{Y}}(r, s; \varepsilon)_+\right\} I.
+\end{equation}
+Because $\lim_{\varepsilon \to 0^+} \sup_{\mu > 0} u_{1\mathrm{f}}^{\mathrm{res}}(r, s; \varepsilon, \mu, \lambda_*) = u_{\mathrm{free}}(r, s) > 0$,~\eqref{eq:A1-lb} proves a strictly positive admissibility threshold for \emph{every} $r > 0$ and \emph{every} $s \in (0,2)$ (resolving Error~\ref{thm:chz-gaps}(c) across the full parameter plane). At $s = 1$, $u_{1\mathrm{f}}^{\mathrm{poly}}$ establishes the first gap-free thresholds: $\varepsilon < 0.057715$ at $r = 1$ (exact rational $577/10000$, $7.7\%$ below CHZ's published unproved $1/16$ and $1.385\times$ above their sum-restored triangle value $1/24$), $\varepsilon < 0.024413$ at $r = 0.5$ ($7.2\%$ below CHZ), and $\varepsilon < 0.045668$ at $r = 1.5$ ($17.8\%$ below CHZ). By continuity near $s = 1$ at $r = 1$, our bound remains below CHZ's unproved $1/16$ for small $|1 - s|$; at all six certified off-center parameter points of Table~\ref{tab:thresholds} ($r = 1, s \in \{0.25, 0.5, 1.5, 1.75\}$ and $(r, s) \in \{(1.5, 0.25), (2.0, 0.5)\}$),~\eqref{eq:A1-lb} strictly exceeds CHZ's published formula by $1.16\times$--$4.31\times$.
+\item \textbf{Sharpened upper spectral bounds:}
+In every even dimension $d = 2k$, $D_{\st}^\dagger D_{\st} \le (d + n_d \varepsilon)I$, so
+\begin{equation}\label{eq:upper-sharp}
+\|A_2(r, s)\|_{\op} \le \sqrt{d + n_d \varepsilon} + r(1 + |1 - s|), \qquad \|A_1(r, s)\|_{\op} \le \sqrt{4 + 6\varepsilon} + r(4 - s).
+\end{equation}
+At $d = 4, r = 1, s = 1$, this sharpens the CHZ upper bounds $v_{\CHZ}^{(2\mathrm{f})} = 25$ and $v_{\CHZ}^{(1\mathrm{f})} = 49$ to $v_{\mathrm{sharp}}^{(2\mathrm{f})}(\varepsilon) = (\sqrt{4+6\varepsilon}+1)^2 < 9.6$ ($2.6\times$ tighter) and $v_{\mathrm{sharp}}^{(1\mathrm{f})}(\varepsilon) = (\sqrt{4+6\varepsilon}+3)^2 < 26.0$ ($1.9\times$ tighter) across the admissible domain.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Zero-Mode Upper Bounds and Universal Admissibility Brackets]\label{thm:zero-modes}
+Define the universal admissibility threshold $\varepsilon_*^{(j)}(d, r, s)$ as the supremum of all $\varepsilon > 0$ such that $A_j(r, s)$ is invertible on every gauge background $U$ satisfying~\eqref{eq:adm} over all unitary gauge groups $G \le \mathrm{U}(N)$ and all even lattices $\Lambda$. (Note that the $s \neq 1$ upper bounds below use non-Abelian $\mathrm{SU}(2^k)$ or $\mathrm{SU}(2)$ backgrounds and therefore apply to the universal group-independent threshold, whereas the $s = 1$ upper bound $\sqrt{2}$ is already attained in Abelian $\mathrm{U}(1)$.)
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \textbf{Exact $\mathrm{SU}(2^k)$ Clifford zero modes (all even $d = 2k$, all $r > 0$, all $s \in (0,2)$):}
+Let $\gamma_1, \dots, \gamma_d \in \mathrm{U}(2^k)$ be Hermitian traceless Euclidean Clifford generators ($\Tr(\gamma_\mu) = 0$, $\{\gamma_\mu, \gamma_\nu\} = 2\delta_{\mu\nu} I$). For any $\alpha \in [0, \pi/2]$, the constant-link background $U_\mu(x) \equiv \exp(i\alpha \gamma_\mu) = \cos\alpha\, I + i\sin\alpha\, \gamma_\mu \in \mathrm{SU}(2^k)$ has exact uniform plaquette norm
+\begin{equation}\label{eq:clifford-plaq}
+\|I - P_{\mu\nu}\|_{\op} = 2\sin^2\alpha \qquad (\forall \mu \neq \nu).
+\end{equation}
+Choosing $\cos^d\alpha = |1 - s|$ produces an exact non-trivial zero mode of $A_2(r, s)$ at $\varepsilon = 2(1 - |1-s|^{2/d})$. In $d = 4$, choosing $\sin^2\alpha = s/2$ produces an exact zero mode of $A_1(r, s)$ at $\varepsilon = s$; moreover, for $s \in (1, 2)$, the two-plane $\mathrm{SU}(2)$ Clifford background $(U_1, U_2, U_3, U_4) = (e^{i\alpha\sigma_1}, e^{i\alpha\sigma_2}, I, I)$ with $\sin^2\alpha = 2 - s$ produces an exact zero mode of $A_1(r, s)$ at $\varepsilon = 2(2 - s)$.
+\item \textbf{Exact $\mathrm{U}(1)$ $\phi = \pi/2$ zero modes at $s = 1$:}
+In every even dimension $d = 2k$, the decoupled self-dual $\mathrm{U}(1)$ constant-flux background $\phi_{12} = \phi_{34} = \dots = \phi_{d-1,d} = \pi/2$ has uniform plaquette norm $\varepsilon = |1 - i| = \sqrt{2}$ and admits an exact zero mode of $A_2(r, 1)$ (and of $A_1(r, 1)$ in $d = 4$).
+\item \textbf{Unconditional two-sided brackets:}
+For all $r > 0$ and $s \in (0,2)$,
+\begin{align}
+\varepsilon_*^{(2\mathrm{f})}(d, r, s) &\le 2\big(1 - |1 - s|^{2/d}\big) \quad (\text{and } \varepsilon_*^{(2\mathrm{f})}(d, r, 1) \le \sqrt{2}), \label{eq:bracket-2f}\\
+\varepsilon_*^{(1\mathrm{f})}(r, s) &\le \min\big(s,\; 2(2 - s)\big) \quad (\text{in particular } \varepsilon_*^{(1\mathrm{f})}(r, 1) \le 1). \label{eq:bracket-1f}
+\end{align}
+Combined with Theorem~\ref{thm:admissibility}, at $r = 1, s = 1$:
+\begin{equation}\label{eq:headline-brackets}
+0.0635 < \varepsilon_*^{(2\mathrm{f})}(4, 1, 1) \le \sqrt{2}, \qquad
+0.0577 < \varepsilon_*^{(1\mathrm{f})}(1, 1) \le 1, \qquad
+0.4143 < \varepsilon_*^{(2\mathrm{f})}(2, 1, 1) \le \sqrt{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Single-Axis Combes--Thomas Exponential Locality and Index Stability]\label{thm:locality}
+Suppose $A \in \{A_2(r, s), A_1(r, s)\}$ satisfies $A^\dagger A \ge u I > 0$ on $\Lambda = \mathbb{Z}^d$ (or any finite even periodic torus, with periodic distance).
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \textbf{Exact Hermitian-part cancellation and $v$-independent Combes--Thomas rate:}
+For any $0 \le \mu < \mu_{\max}(r, u) := \log\!\big(1 + \frac{\sqrt{u}}{1 + r}\big)$, define
+\begin{equation}\label{eq:ueff}
+u_{\mathrm{eff}}(\mu) := \Big(\sqrt{u} - (1+r)(\cosh\mu - 1)\Big)^2 - (1+r)^2 \sinh^2\mu > 0.
+\end{equation}
+Then the kernel $G(x,y) := ((A^\dagger A)^{-1/2})_{xy}$ satisfies the finite-prefactor exponential decay bound
+\begin{equation}\label{eq:CT-decay}
+\|G(x, y)\|_{\op} \le \frac{1}{\sqrt{u_{\mathrm{eff}}(\mu)}}\, e^{-\mu \|x - y\|_\infty}
+\le \frac{1}{\sqrt{u_{\mathrm{eff}}(\mu)}}\, e^{-(\mu / d)\|x - y\|_1} \qquad (\forall x, y \in \Lambda),
+\end{equation}
+and the staggered overlap operator $D_{\so} = I + A G$ obeys the same decay rate for every $x \neq y$ with prefactor $C_{\so}(\mu) = \big(\|A\|_{\op} + (1 + r)(e^{\mu} - 1)\big) / \sqrt{u_{\mathrm{eff}}(\mu)}$.
+\item \textbf{Strict uniform dominance over Legendre rates:}
+In $d = 4$ at $r = 1, s = 1$, write $\xi_{\Leg}^{-1}(u; v, \ell) := \frac{1}{2\ell}\log\frac{\sqrt{v}+\sqrt{u}}{\sqrt{v}-\sqrt{u}}$. Our $\ell_1$ Combes--Thomas upper-bound decay rate $\mu_{\max}(1, u)/4 = \frac{1}{4}\log(1 + \frac{\sqrt{u}}{2})$ strictly exceeds both the CHZ Legendre rate $\xi_{\CHZ}^{-1}(u) = \xi_{\Leg}^{-1}(u; v_{\CHZ}, \ell)$ and the sharpened Legendre rate $\xi_{\mathrm{sharp}}^{-1}(u; \varepsilon) = \xi_{\Leg}^{-1}(u; v_{\mathrm{sharp}}(\varepsilon), \ell)$ (using~\eqref{eq:upper-sharp}, with free-field floor $v_0 := v_{\mathrm{sharp}}(0) \in \{9, 25\}$):
+\begin{align}
+\text{Adams } (\ell=4,\; u\in(0,1]):&\quad \frac{\mu_{\max}/4}{\xi_{\CHZ}^{-1}} \in [2.000,\; 2.500), \nonumber\\
+&\quad \frac{\mu_{\max}/4}{\xi_{\mathrm{sharp}}^{-1}(u;\varepsilon)} \ge \frac{\mu_{\max}/4}{\xi_{\Leg}^{-1}(u; 9, 4)} \in [1.169,\; 1.500), \label{eq:dom-2f}\\
+\text{Hoelbling } (\ell=2,\; u\in(0,c_0]):&\quad \frac{\mu_{\max}/4}{\xi_{\CHZ}^{-1}} \in [1.439,\; 1.750), \nonumber\\
+&\quad \frac{\mu_{\max}/4}{\xi_{\mathrm{sharp}}^{-1}(u;\varepsilon)} \ge \frac{\mu_{\max}/4}{\xi_{\Leg}^{-1}(u; 25, 2)} \in [1.022,\; 1.250), \label{eq:dom-1f}
+\end{align}
+with strict dominance $\mu_{\max}/4 > \xi_{\mathrm{sharp}}^{-1}(u; \varepsilon)$ holding for all $u \in (0, 1]$ (Adams) and all $u \in (0, 1)$ (Hoelbling; equality against $v_0 = 25$ occurs only at the unattained free-field endpoint $u = 1$, and against $v_{\CHZ} = 49$ the ratio lies in $[1.409, 1.750)$ on all $u \in (0, 1]$). Because $v_{\mathrm{sharp}}(\varepsilon) > v_0$ for $\varepsilon > 0$, as $u \to 0^+$ the ratio against $\xi_{\mathrm{sharp}}^{-1}(u; \varepsilon)$ approaches $\sqrt{v_{\mathrm{sharp}}(\varepsilon)}/2$ (up to $\approx 1.547$ near $\varepsilon = 0.0635$) for Adams and $\sqrt{v_{\mathrm{sharp}}(\varepsilon)}/4$ (up to $\approx 1.271$ near $\varepsilon = 0.0577$) for Hoelbling. The single-axis $\ell_\infty$ bound holds simultaneously with rate $\mu_{\max}(1, u) = \log(1 + \frac{\sqrt{u}}{2})$.
+\item \textbf{Gauge-covariant Lipschitz continuity and index stability:}
+Let $U, U'$ be two gauge configurations on $\Lambda$ sharing a uniform spectral gap $A(U)^\dagger A(U) \ge u I$ and $A(U')^\dagger A(U') \ge u I$ ($u > 0$), and set $\delta_{\mathrm{link}} := \sup_{x, \mu} \|U_\mu(x) - U_\mu'(x)\|_{\op}$. Then $\|A(U) - A(U')\|_{\op} \le L_A(d, r)\,\delta_{\mathrm{link}}$ (with $L_A = d(1 + r)$ for $A_2$ and $L_A = 4(1 + r)$ for $A_1$),
+\begin{equation}\label{eq:lip}
+\big\|D_{\so}(U) - D_{\so}(U')\big\|_{\op} \le \frac{L_A(d, r)}{\sqrt{u}}\,\delta_{\mathrm{link}},
+\end{equation}
+and on any finite even periodic torus, $\ind(D_{\so}(U)) = \ind(D_{\so}(U'))$ whenever $U$ and $U'$ lie in the same connected component of the admissible domain (in particular whenever $\delta_{\mathrm{link}} < 2\sqrt{u} / L_A(d, r)$, since $\|\sgn H(U) - \sgn H(U')\|_{\op} < 2$ implies unitary equivalence of the two Hermitian involutions).
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:chz-gaps}}{1.1}: Audit of Chreim--Hoelbling--Zielinski (2022)}\label{sec:audit}
+
+We verify each of the four defects of~\cite{CHZ2022} cleanly and explicitly.
+
+\subsection{Failure of Non-Commuting \texorpdfstring{$V_\mu$}{V\_mu} Positivity (Theorem~\texorpdfstring{\ref{thm:chz-gaps}}{1.1}(a))}\label{sec:audit-a}
+
+In~\cite[Eqs.~(3.31)--(3.33)]{CHZ2022}, CHZ rewrite $-a^2\nabla^2 + r^2(C_1^2 C_2^2 C_3^2 C_4^2)_{\mathrm{sym}}$ in terms of $V_\mu = C_\mu^2 - I = -S_\mu^2 \le 0$ and drop $\frac{1}{2}\sum_{\mu\neq\nu} V_\mu V_\nu$, $(V_1V_2V_3V_4)_{\mathrm{sym}}$, and $\sum V_\mu V_\nu(V_\alpha + I)$ by asserting verbatim in~\cite[Eq.~(3.32)]{CHZ2022} that $V_\mu V_\nu = (-V_\mu)(-V_\nu) \ge 0$; the same assertion is used to drop $\{V_1, V_2\} + \{V_3, V_4\}$ in~\cite[Eq.~(3.46)]{CHZ2022}.
+
+For any two Hermitian operators $P, Q \ge 0$, the product $PQ$ is not even Hermitian when $[P, Q] \neq 0$, and the symmetrized product $\frac{1}{2}\{P, Q\}$ is in general indefinite. Consider a two-dimensional constant $\mathrm{U}(1)$ magnetic flux $\phi = 2\pi/q$ ($q \in 2\mathbb{Z}_{\ge 3}$) in Landau gauge $U_1(x) = 1$, $U_2(x) = e^{i\phi x_1}$. Passing to Bloch momentum $k_1 = k_2 = 0$ on a $q \times 2$ magnetic unit cell produces the exact $2q \times 2q$ unitary shift matrices
+\begin{equation}\label{eq:fiber-T}
+(T_1^+ \psi)(x_1, x_2) = \psi(x_1 + 1 \bmod q,\, x_2), \qquad (T_2^+ \psi)(x_1, x_2) = e^{i\phi x_1}\psi(x_1,\, x_2 + 1 \bmod 2),
+\end{equation}
+which satisfy $T_1^+ T_2^+ T_1^- T_2^- = e^{i\phi} I$ and hence uniform plaquette norm $\varepsilon = |1 - e^{i\phi}| = 2\sin(\phi/2) = 2\sin(\pi/q)$. On the $x_2$-symmetric subspace ($\psi(x_1, 0) = \psi(x_1, 1)$), $T_2^+ = \diag(1, e^{i\phi}, \dots, e^{i(q-1)\phi})$ and $-V_2 = S_2^2 = \diag(\sin^2(m\phi))_{m=0}^{q-1}$, while $-V_1 = S_1^2$ is the circulant operator with $(S_1^2 \psi)(m) = \frac{1}{2}\psi(m) - \frac{1}{4}(\psi(m+2) + \psi(m-2))$.
+
+To prove strict negativity for \emph{arbitrarily small} $\varepsilon > 0$ analytically (on $\mathbb{Z}^2$ for any $\phi \in (0, \pi/2)$, or on the $2q$-dimensional fiber for every even $q \ge 6$), consider the two-site test vector on the $x_2$-symmetric subspace supported only at $m = 0$ and $m = 2$:
+\begin{equation}\label{eq:2site-vec}
+\psi(0) := \alpha, \qquad \psi(2) := 1, \qquad \psi(m) := 0 \quad (\forall m \notin \{0, 2\}).
+\end{equation}
+Because $\sin^2(0) = 0$, the vector $S_2^2 \psi$ is supported solely at $m = 2$ with value $(S_2^2 \psi)(2) = \sin^2(2\phi)$, whereas for every $q \ge 6$ (so $4 \not\equiv 0 \pmod q$, and identically on $\mathbb{Z}^2$) we have $(S_1^2 \psi)(2) = \frac{1}{2}\psi(2) - \frac{1}{4}(\psi(4) + \psi(0)) = \frac{1}{2} - \frac{\alpha}{4}$. Using $\frac{1}{2}\{V_1, V_2\} = \frac{1}{2}(S_1^2 S_2^2 + S_2^2 S_1^2)$ gives
+\begin{equation}\label{eq:2site-rq}
+\frac{\langle \psi,\; \frac{1}{2}\{V_1, V_2\}\psi \rangle}{\|\psi\|^2}
+= \frac{\ReOp\langle S_1^2 \psi,\; S_2^2 \psi \rangle}{\alpha^2 + 1}
+= \frac{2 - \alpha}{4(\alpha^2 + 1)}\,\sin^2(2\phi),
+\end{equation}
+which is strictly negative for every $\alpha > 2$ and every $\phi \in (0, \pi/2)$. Minimizing over $\alpha \in \mathbb{R}$ at $\alpha = 2 + \sqrt{5}$ yields the closed-form bound~\eqref{eq:2site-neg}, $\inf\spec(\frac{1}{2}\{V_1, V_2\}) \le -\frac{\sqrt{5}-2}{8}\sin^2(2\phi) < 0$, valid for all $\varepsilon = 2\sin(\phi/2) \in (0, \sqrt{2})$ on every even fiber $q \ge 6$. On the infinite lattice $\mathbb{Z}^2$ (where $x_2$-invariant vectors do not lie in $\ell^2(\mathbb{Z}^2)$), the finite-support Weyl sequence $\psi_L(x_1, x_2) := \psi(x_1)\,\mathbf{1}_{|x_2| \le L} \in \ell^2(\mathbb{Z}^2)$ has $\|\psi_L\|^2 = (2L+1)(\alpha^2+1)$; because $S_2^2$ shifts $x_2$ by at most $\pm 2$, boundary mismatches occur only on $|x_2| \in \{L-1, L, L+1, L+2\}$ (a bounded $O(1)$ contribution), so $\langle \psi_L, \frac{1}{2}\{V_1, V_2\}\psi_L\rangle / \|\psi_L\|^2 = \frac{2-\alpha}{4(\alpha^2+1)}\sin^2(2\phi) + O(L^{-1}) \to -\frac{\sqrt{5}-2}{8}\sin^2(2\phi) < 0$ as $L \to \infty$, proving~\eqref{eq:2site-neg} rigorously on $\mathbb{Z}^2$ as well.
+
+At $q = 8$ ($\phi = \pi/4$, $\varepsilon = \sqrt{2-\sqrt{2}} \approx 0.765367$), the even-index subblock ($m \in \{0, 2, 4, 6\}$) decouples into the $4 \times 4$ matrices
+\begin{equation}\label{eq:q8-exact}
+S_1^2|_{\mathrm{even}} = \frac{1}{4}\begin{pmatrix} 2 & -1 & 0 & -1 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ -1 & 0 & -1 & 2 \end{pmatrix}, \qquad
+S_2^2|_{\mathrm{even}} = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+\end{equation}
+On the symmetric vector subspace spanned by $e_0 = \frac{1}{\sqrt{2}}(|0\rangle + |4\rangle)$ and $e_1 = \frac{1}{\sqrt{2}}(|2\rangle + |6\rangle)$, the matrices reduce to
+\begin{equation}\label{eq:q8-2x2}
+S_1^2|_{2\times 2} = \frac{1}{2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}, \qquad
+S_2^2|_{2\times 2} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+\frac{1}{2}\{V_1, V_2\}\Big|_{2\times 2} = \frac{1}{4}\begin{pmatrix} 0 & -1 \\ -1 & 2 \end{pmatrix},
+\end{equation}
+whose eigenvalues are $\frac{1 \pm \sqrt{2}}{4}$, giving the exact negative eigenvalue
+\begin{equation}\label{eq:q8-neg}
+\lambda_{\min}\!\left(\frac{1}{2}\{V_1, V_2\}\right) = \frac{1 - \sqrt{2}}{4} \approx -0.10355339 < 0.
+\end{equation}
+Independently, on the $4^4$ periodic $\mathrm{U}(1)$ torus with $2$ flux quanta in each of the $(1,2)$ and $(3,4)$ planes ($\phi_{12} = \phi_{34} = 2\pi \cdot 2 / 4^2 = \pi/4$, realized in standard periodic Landau gauge with boundary transition link $U_1(3, x_2) = e^{-4i\phi_{12}x_2} = (-1)^{x_2}$ and identically in $(3,4)$, uniform $\varepsilon = 0.765367$), the two planes decouple ($[V_a, V_b] = 0$ for $a \in \{1, 2\}, b \in \{3, 4\}$), so the $24$-term permutation average factors exactly as
+\begin{equation}\label{eq:v4-factor}
+(V_1 V_2 V_3 V_4)_{\mathrm{sym}} = \left(\frac{1}{2}\{V_1, V_2\}\right)\!\left(\frac{1}{2}\{V_3, V_4\}\right).
+\end{equation}
+On this $4^4$ torus, direct diagonalization (recorded in \texttt{certs/\hspace{0pt}lattice\_\hspace{0pt}verification.json}) confirms $\lambda_{\min}(\frac{1}{2}\{V_1, V_2\}) = \frac{1-\sqrt{2}}{4}$ and $\lambda_{\max}(\frac{1}{2}\{V_3, V_4\}) = \frac{1+\sqrt{2}}{4}$, yielding $\lambda_{\min}((V_1V_2V_3V_4)_{\mathrm{sym}}) = -\frac{1}{16} < 0$, $\lambda_{\min}(\sum_{\mu\neq\nu} V_\mu V_\nu) = -0.242641 < 0$, and $\lambda_{\min}(\Herm\, S_3) = -0.121320 < 0$, where $S_3 := \sum_{\mu,\nu,\alpha\text{ distinct}} V_\mu V_\nu(V_\alpha + I)$. (Note also in \texttt{certs/\hspace{0pt}lattice\_\hspace{0pt}verification.json} that $q = 6$ and $q = 12$ numerically attain the same minimal eigenvalue $-0.068630$ because the periodic Bloch sector of the $q = 12$ even-site subblock reproduces the $q = 6$ even-site block, while the antiperiodic sector lies above it.)
+
+Table~\ref{tab:chz-errors} summarizes the numerical spectrum across $q = 6, 8, 12, 20, 40, 80, 160, 200$ alongside the analytic bound~\eqref{eq:2site-neg}: at $q = 160$ ($\varepsilon = 0.03927$), $\lambda_{\min} = -8.433 \times 10^{-4} < 0$, and at $q = 200$ ($\varepsilon = 0.031415 < 1/27$, strictly inside the claimed admissible domain), $\lambda_{\min} = -5.526 \times 10^{-4} < -1.163 \times 10^{-4} < 0$.
+
+\begin{table}[t]
+\centering
+\caption{Verified counterexamples to intermediate operator inequalities in Chreim--Hoelbling--Zielinski~\cite{CHZ2022} (\texttt{certs/lattice\_verification.json}).}
+\label{tab:chz-errors}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+CHZ~\cite{CHZ2022} Claim & Gauge Background & $\varepsilon$ & Verified Value \\
+\midrule
+$\frac{1}{2}\{V_1, V_2\} \ge 0$ (Eq.~3.32, 3.46) & 2D $\mathrm{U}(1)$ flux $\phi = \pi/4$ ($q=8$) & $0.765367$ & $(1-\sqrt{2})/4 = -0.103553$ \\
+$\frac{1}{2}\{V_1, V_2\} \ge 0$ (Eq.~3.32, 3.46) & 2D $\mathrm{U}(1)$ flux $\phi = \pi/100$ ($q=200$) & $0.031415$ & $-5.526 \times 10^{-4}$ \\
+$\sum_{\mu\neq\nu} V_\mu V_\nu \ge 0$ (Eq.~3.32) & $4^4$ torus $\phi_{12}=\phi_{34}=\pi/4$ & $0.765367$ & $-0.242641$ \\
+$(V_1V_2V_3V_4)_{\mathrm{sym}} \ge 0$ (Eq.~3.32) & $4^4$ torus $\phi_{12}=\phi_{34}=\pi/4$ & $0.765367$ & $-1/16 = -0.062500$ \\
+$\Herm\sum V_\mu V_\nu(V_\alpha+I) \ge 0$ (Eq.~3.33) & $4^4$ torus $\phi_{12}=\phi_{34}=\pi/4$ & $0.765367$ & $-0.121320$ \\
+$\{I + M_{12}, I + M_{34}\} \ge 0$ (Eq.~3.46) & $4^4$ torus cross-flux $\pi/8$ & $0.390181$ & $-0.093070$ \\
+$2r^2(1-s)(I+M^{(1)}) \ge -2r^2|1-s|$ (Eq.~3.48) & Free field ($\varepsilon=0$), $r=1, s=3/2$ & $0$ & $-3$ vs.\ $-1$ ($3\times$) \\
+$\|[M^{(1)}, D_{\st}]\| < 4\varepsilon$ (Eqs.~3.54--3.56) & Triangle sum over $\mu=1,2,3,4$ & any $\varepsilon>0$ & $12\varepsilon$ vs.\ $4\varepsilon$ ($3\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failure of \texorpdfstring{$\{I + M_{12}, I + M_{34}\} \ge 0$}{\{I+M12, I+M34\} >= 0} and the \texorpdfstring{$3 \times 3$}{3x3} PSD Obstruction (Theorem~\texorpdfstring{\ref{thm:chz-gaps}}{1.1}(b))}\label{sec:audit-b}
+
+In~\cite[Eq.~(3.46)]{CHZ2022}, CHZ drop $\{(I + M_{12}), (I + M_{34})\}$ assuming it is positive semidefinite. On the $4^4$ periodic $\mathrm{U}(1)$ torus with fluxes $\phi_{13} = \phi_{14} = \phi_{23} = \phi_{24} = \pi/8$ and $\phi_{12} = \phi_{34} = 0$ ($\varepsilon = 2\sin(\pi/16) = 0.390181$), $M_{12}$ and $M_{34}$ are Hermitian contractions with $[M_{12}, M_{34}] \neq 0$, and direct diagonalization yields $\lambda_{\min}(\{I + M_{12}, I + M_{34}\}) = -0.093070 < 0$.
+
+Could one salvage~\cite[Eq.~(3.46)]{CHZ2022} by an elementary bound of the form $XY + YX \ge -\|[X, Y]\|_{\op} I$ (with unit constant) for $0 \le X, Y \le 2I$? No. Motivated by the failure of $t \mapsto \sqrt{t}$ to be commutator-Lipschitz on $[0, 2]$~\cite{Farforovskaya1972,Kittaneh1985} (note that our resolvent bound~\eqref{eq:resolvent-floor} scales as $O(\|[A, B]\|_{\op}^{2/3})$), we exhibit an explicit $3 \times 3$ counterexample with ratio below $-1.13$. Set
+\begin{equation}\label{eq:3x3-witness}
+X := \diag\!\left(0,\; \frac{1}{1600},\; 1\right), \qquad
+V := \begin{pmatrix} 1 & -\frac{1}{100} & -\frac{1}{165000} \\[4pt] 0 & \frac{1}{55} & -\frac{1}{3000} \end{pmatrix}, \qquad
+Y := V^T V.
+\end{equation}
+Both $X$ and $Y$ are manifestly symmetric positive semidefinite with $\|X\|_{\op} = 1$ and $\|Y\|_{\op} \approx 1.000100 < 2$. For any real skew-symmetric $3 \times 3$ matrix $K = [X, Y]$, its operator norm is given exactly by $\|K\|_{\op}^2 = K_{01}^2 + K_{02}^2 + K_{12}^2$. Scaling $X$ by $1600$ and $V$ by $330000$ turns $X, V, Y, K, M := XY + YX$ into exact integer matrices (with $330000\, V = \bigl[\begin{smallmatrix}330000 & -3300 & -2 \\ 0 & 6000 & -110\end{smallmatrix}\bigr]$); testing on the integer vector $u = (1000, 968, 975)^T$ (machine-checked in pure-\texttt{Init} Lean~4.36.0 as \texttt{psd\_anticommutator\_3x3\_obstruction}) yields $\langle u, M u \rangle < 0$ and
+\begin{equation}\label{eq:3x3-cert}
+10000\,\langle u, M u \rangle^2 > 12769\,\|K\|_{\op}^2\,\|u\|_2^4 \implies \frac{\lambda_{\min}(XY + YX)}{\|[X, Y]\|_{\op}} \le \frac{\langle u, M u \rangle}{\|K\|_{\op}\|u\|_2^2} < -1.13 < -1
+\end{equation}
+(numerically $\lambda_{\min}(M)/\|K\|_{\op} = -1.131350$), ruling out any universal $-\|[M_{12}, M_{34}]\|_{\op}$ repair.
+
+\subsection{Free-Field Violation of Eq.~(3.48) and Missing Sum in Eqs.~(3.54)--(3.56) (Theorem~\texorpdfstring{\ref{thm:chz-gaps}}{1.1}(c)--(d))}\label{sec:audit-c}
+
+For Theorem~\ref{thm:chz-gaps}(c), in~\cite[Eqs.~(3.47)--(3.48)]{CHZ2022} CHZ invoke $1 + M^{(1)} \ge -1$ to claim $2r^2(1-s)(1 + M^{(1)}) > -2r^2|1-s|$ for all $s \in (0, 2)$. Restrict to the $16$-dimensional space of $2$-periodic states $\ell^2((\mathbb{Z}/2\mathbb{Z})^4)$ at zero gauge field ($\varepsilon = 0$, $U_\mu \equiv I$). On this subspace, $T_\mu^+ = T_\mu^- = X_\mu$ (the bit-flip in direction $\mu$), so $C_\mu = X_\mu$ and $S_\mu = 0$. Because $X_1 X_2 \eta_{12} = -\eta_{12} X_1 X_2$ and $X_3 X_4 \eta_{34} = -\eta_{34} X_3 X_4$, the operators $M_{12} = i\eta_{12} X_1 X_2$ and $M_{34} = i\eta_{34} X_3 X_4$ are commuting Hermitian involutions ($M_{12}^2 = M_{34}^2 = I$, $[M_{12}, M_{34}] = 0$) with joint eigenvalues $\{(\pm 1, \pm 1)\}$. Explicitly, the non-zero $2$-periodic vector $\psi(x) := \big(1 + i(-1)^{x_2}\big)\big(1 + i(-1)^{x_4}\big)$ satisfies $D_{\st}\psi = 0$, $M_{12}\psi = \psi$, and $M_{34}\psi = \psi$, hence $M^{(1)}\psi = 2\psi$ and $(I + M^{(1)})\psi = 3\psi$. Therefore, for every $s \in (1, 2)$ and $r > 0$,
+\begin{equation}\label{eq:348-fail}
+\langle \psi,\; 2r^2(1-s)(I + M^{(1)})\psi \rangle = 6 r^2 (1 - s)\|\psi\|^2 = -6 r^2 |1 - s|\|\psi\|^2 < -2 r^2 |1 - s|\|\psi\|^2,
+\end{equation}
+directly contradicting~\cite[Eq.~(3.48)]{CHZ2022} by an exact factor of $3$.
+
+For Theorem~\ref{thm:chz-gaps}(d), in~\cite[Eqs.~(3.53)--(3.56)]{CHZ2022} CHZ bound $\|a i[\eta_{12} C_{12}, \eta_\mu \nabla_\mu]\|_{\op} < 2\varepsilon$ for a fixed coordinate $\mu$ and immediately conclude $a r[M^{(1)}, \eta_\mu \nabla_\mu] > -4r\varepsilon$ and substitute $-4r\varepsilon$ into the final lower bound without summing over $\mu \in \{1, 2, 3, 4\}$. Let us verify the exact phase commutation for $[M_{12}, \eta_\mu \nabla_\mu]$ on any even lattice $\Lambda$. Because $\eta_{12}(x) = (-1)^{x_2}$ and $\eta_\mu(x) = (-1)^{\sum_{\nu < \mu} x_\nu}$:
+\begin{itemize}[leftmargin=2em]
+\item $C_{12}$ shifts $x_1$ and $x_2$ by $\pm 1$, so $C_{12}\eta_1 = \eta_1 C_{12}$, $C_{12}\eta_2 = -\eta_2 C_{12}$, $C_{12}\eta_3 = \eta_3 C_{12}$, and $C_{12}\eta_4 = \eta_4 C_{12}$.
+\item $\nabla_\mu$ shifts $x_\mu$ by $\pm 1$, so $\nabla_\mu \eta_{12} = (-1)^{\delta_{\mu,2}} \eta_{12} \nabla_\mu$.
+\end{itemize}
+In all four cases $\mu \in \{1,2,3,4\}$, the two sign factors coincide as $(-1)^{\delta_{\mu,2}}$, so
+\begin{equation}\label{eq:M12-comm-exact}
+[M_{12}, \eta_\mu \nabla_\mu] = i(-1)^{\delta_{\mu,2}} \eta_\mu \eta_{12} [C_{12}, \nabla_\mu]
+= \frac{i}{2}(-1)^{\delta_{\mu,2}}\eta_\mu\eta_{12}\Big(\{C_1, [C_2, \nabla_\mu]\} + \{C_2, [C_1, \nabla_\mu]\}\Big).
+\end{equation}
+Notice that $[C_1, \nabla_1] = 0$ and $[C_2, \nabla_2] = 0$, whereas for $\mu \in \{3, 4\}$ \emph{both} $[C_1, \nabla_\mu]$ and $[C_2, \nabla_\mu]$ are nonzero. Applying~\cite[Eq.~(3.53)]{CHZ2022} term by term gives $\|[M_{12}, \eta_\mu \nabla_\mu]\|_{\op} \le \varepsilon$ for $\mu \in \{1, 2\}$ and $\le 2\varepsilon$ for $\mu \in \{3, 4\}$. Summing over all $\mu \in \{1, 2, 3, 4\}$ yields
+\begin{equation}\label{eq:M12-sum}
+\sum_{\mu=1}^4 \|[M_{12}, \eta_\mu \nabla_\mu]\|_{\op} \le (1 + 1 + 2 + 2)\varepsilon = 6\varepsilon,
+\end{equation}
+and identically $6\varepsilon$ for $M_{34}$, totaling $12r\varepsilon$ rather than the $4r\varepsilon$ stated in~\cite[Eq.~(3.56)]{CHZ2022}. Error~\ref{thm:chz-gaps}(d) is therefore an omitted coordinate summation in CHZ's triangle-inequality derivation rather than a demonstrated counterexample to $\|[M^{(1)}, D_{\st}]\|_{\op} < 4\varepsilon$.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:primitives}}{1.2}: Non-Commutative Operator Primitives}\label{sec:primitives}
+
+\subsection{Hadamard--Parseval Commutator Identity (Theorem~\texorpdfstring{\ref{thm:primitives}}{1.2}(a))}\label{sec:prim-hp}
+
+Set $A_{\sigma_1 \sigma_2} := [T_1^{\sigma_1}, T_2^{\sigma_2}]$ for $\sigma_1, \sigma_2 \in \{+, -\}$. By bilinearity of the commutator and~\eqref{eq:CS-def},
+\begin{align}
+2[C_1, C_2] &= \frac{1}{2}(A_{++} + A_{+-} + A_{-+} + A_{--}), &
+2i[C_1, S_2] &= \frac{1}{2}(A_{++} - A_{+-} + A_{-+} - A_{--}), \nonumber\\
+2i[S_1, C_2] &= \frac{1}{2}(A_{++} + A_{+-} - A_{-+} - A_{--}), &
+-2[S_1, S_2] &= \frac{1}{2}(A_{++} - A_{+-} - A_{-+} + A_{--}). \label{eq:hadamard-4}
+\end{align}
+Applying the non-commutative parallelogram law $|u + v|^2 + |u - v|^2 = 2(|u|^2 + |v|^2)$ twice (first to $(A_{++}+A_{-+}, A_{+-}+A_{--})$ and $(A_{++}-A_{-+}, A_{+-}-A_{--})$, then to $(A_{++}, A_{-+})$ and $(A_{+-}, A_{--})$) yields
+\begin{equation}\label{eq:hp-proof}
+4\Big(|[C_1, C_2]|^2 + |[C_1, S_2]|^2 + |[S_1, C_2]|^2 + |[S_1, S_2]|^2\Big)
+= |A_{++}|^2 + |A_{+-}|^2 + |A_{-+}|^2 + |A_{--}|^2.
+\end{equation}
+Dividing by $4$ proves~\eqref{eq:HP-id}. (The scalar-free doubled identity $4(|C_1,C_2|^2 + \dots)$ is machine-checked over any \texttt{StarRing R} in Lean~4 as \texttt{hadamard\_parseval\_\allowbreak commutators}, with the complex $1/(2i)$ rescaling to $S_k$ performed in~\eqref{eq:hadamard-4}.) Under~\eqref{eq:adm}, $\|A_{\sigma_1\sigma_2}\|_{\op} \le \varepsilon$, so evaluating~\eqref{eq:HP-id} on any unit vector $\psi \in \mathcal{H}$ gives
+\begin{equation}\label{eq:hp-vec}
+\|[C_\mu, C_\nu]\psi\|^2 + \|[S_\mu, S_\nu]\psi\|^2 + \|[C_\mu, S_\nu]\psi\|^2 + \|[S_\mu, C_\nu]\psi\|^2 \le \varepsilon^2,
+\end{equation}
+and Cauchy--Schwarz in $\mathbb{R}^4$ immediately yields~\eqref{eq:HP-cs}. Note that the identical argument with $Z^\dagger Z$ replaced by $Z Z^\dagger$ also gives $\sum_{j=1}^4 |K_{\mu\nu}^{(j)\dagger}|^2 \le \varepsilon^2 I$, and because $C_\mu, S_\mu$ are Hermitian, each of the four commutators $K_{\mu\nu}^{(j)}$ is anti-Hermitian, so $\|(K_{\mu\nu}^{(j)})^\dagger \psi\| = \|K_{\mu\nu}^{(j)}\psi\|$.
+
+\subsection{\texorpdfstring{$S_d$}{S\_d} Operator-Convexity and Telescoping SOS (Theorem~\texorpdfstring{\ref{thm:primitives}}{1.2}(b))}\label{sec:prim-conv}
+
+For any finite sequence $B_1, \dots, B_m$ in a $*$-algebra $\mathcal{R}$, expanding $\sum_{1 \le i < j \le m} (B_i - B_j)^\dagger(B_i - B_j)$ gives
+\begin{equation}\label{eq:op-conv-proof}
+\left(\sum_{i=1}^m B_i\right)^\dagger \left(\sum_{i=1}^m B_i\right)
++ \sum_{1 \le i < j \le m} (B_i - B_j)^\dagger (B_i - B_j)
+= m \sum_{i=1}^m B_i^\dagger B_i
+\end{equation}
+(proved by list induction in Lean~4 as \texttt{operator\_convexity\_list}). Dividing by $m^2$ with $m = d!$ and $B_\pi = C_{\pi(1)}\cdots C_{\pi(d)}$ gives the equality in~\eqref{eq:op-conv}. For any $\pi, \sigma \in S_d$, converting $B_\pi$ into $B_\sigma$ requires exactly $\inv(\pi^{-1}\sigma)$ adjacent transpositions of factors $C_\mu C_\nu \mapsto C_\nu C_\mu + [C_\mu, C_\nu]$. Since $\|C_\alpha\|_{\op} \le 1$ and $\|[C_\mu, C_\nu]\|_{\op} \le \varepsilon$ (by~\eqref{eq:HP-cs} with $w = (1,0,0,0)$), the triangle inequality gives $\|B_\pi - B_\sigma\|_{\op} \le \inv(\pi^{-1}\sigma)\,\varepsilon$. By right-invariance of the uniform distribution on $S_d$,
+\begin{equation}\label{eq:inv-moment}
+\frac{1}{2(d!)^2}\sum_{\pi,\sigma\in S_d} \inv(\pi^{-1}\sigma)^2 = \frac{1}{2\,d!}\sum_{\tau \in S_d} \inv(\tau)^2.
+\end{equation}
+By the Lehmer code, $\inv(\tau)$ has the distribution of $\sum_{j=1}^d U_j$ with independent uniform $U_j \in \{0, 1, \dots, j-1\}$. Hence
+\begin{equation}\label{eq:lehmer}
+\mathbb{E}[\inv] = \sum_{j=1}^d \frac{j-1}{2} = \frac{d(d-1)}{4}, \qquad
+\operatorname{Var}[\inv] = \sum_{j=1}^d \frac{j^2 - 1}{12} = \frac{d(d-1)(2d+5)}{72},
+\end{equation}
+and therefore
+\begin{equation}\label{eq:sigma-d-proof}
+\sigma_d^2 = \frac{1}{2}\big(\operatorname{Var}[\inv] + \mathbb{E}[\inv]^2\big)
+= \frac{d(d-1)(2d+5)}{144} + \frac{d^2(d-1)^2}{32}
+= \frac{d(d-1)(9d^2 - 5d + 10)}{288},
+\end{equation}
+proving~\eqref{eq:op-conv} and~\eqref{eq:sigma-d}. For~\eqref{eq:telesc}, set $W_{\pi,k} := C_{\pi(k+1)}\cdots C_{\pi(d)}$ ($W_{\pi,0} := B_\pi$, $W_{\pi,d} := I$). Using $I - C_{\pi(k)}^2 = S_{\pi(k)}^2$ from~\eqref{eq:pythag},
+\begin{equation}\label{eq:telesc-proof}
+I - B_\pi^\dagger B_\pi = \sum_{k=1}^d \big(W_{\pi,k}^\dagger W_{\pi,k} - W_{\pi,k-1}^\dagger W_{\pi,k-1}\big)
+= \sum_{k=1}^d W_{\pi,k}^\dagger \big(I - C_{\pi(k)}^2\big) W_{\pi,k}
+= \sum_{k=1}^d W_{\pi,k}^\dagger S_{\pi(k)}^2 W_{\pi,k},
+\end{equation}
+which is exact in every $*$-algebra without any commutation hypothesis (proved in Lean~4 as \texttt{telescoping\_sos\_list}).
+
+\subsection{Symmetric Degree-1 Polynomial Square-Root and Resolvent Family (Theorem~\texorpdfstring{\ref{thm:primitives}}{1.2}(c))}\label{sec:prim-sqrt}
+
+Let $A, B \in \mathcal{B}(\mathcal{H})$ be self-adjoint contractions, $X = I + A \in [0, 2I]$, $Y = I + B \in [0, 2I]$, $\Delta_A = I - A^2 \in [0, I]$, $\Delta_B = I - B^2 \in [0, I]$. Expanding $(I + A + B)^2 + (I - A^2) + (I - B^2)$ immediately yields~\eqref{eq:ho-expand} (\texttt{hoelbling\_main\_expansion}). Next, in any associative ring,
+\begin{equation}\label{eq:dbl-comm}
+X^2 Y + Y X^2 = 2 X Y X + [X, [X, Y]]
+\end{equation}
+(\texttt{double\_commutator\_identity}). Because $2X - X^2 = 2(I+A) - (I+A)^2 = I - A^2 = \Delta_A$ and $[X, [X, Y]] = [A, [A, B]]$, we obtain the one-sided identity
+\begin{equation}\label{eq:onesided}
+2\{X, Y\} = 2 X Y X + [A, [A, B]] + \{\Delta_A, Y\}
+\end{equation}
+(\texttt{deg1\_sqrt\_onesided}). Swapping $(A, X) \leftrightarrow (B, Y)$, adding the two identities, and noting $[A, [A, B]] + [B, [B, A]] = [A - B, [A, B]]$ gives~\eqref{eq:deg1-sqrt} (\texttt{symmetric\_deg1\_sqrt\_identity}).
+
+To deduce~\eqref{eq:deg1-floor}, let $\psi \in \mathcal{H}$ be any unit vector and set $d_A := \langle \psi, \Delta_A \psi \rangle \in [0,1]$ and $d_B := \langle \psi, \Delta_B \psi \rangle \in [0,1]$. Since $X Y X \ge 0$ and $Y X Y \ge 0$,~\eqref{eq:ho-expand}--\eqref{eq:deg1-sqrt} yield
+\begin{equation}\label{eq:deg1-step1}
+\langle \psi, \big((I+A+B)^2 + \Delta_A + \Delta_B\big)\psi \rangle
+\ge 1 + \frac{1}{4}\langle \psi, [A-B,[A,B]]\psi \rangle + \frac{1}{4}\langle \psi, \big(\{\Delta_A, I+B\} + \{\Delta_B, I+A\}\big)\psi \rangle.
+\end{equation}
+Because $A - B$ is Hermitian and $[A, B]$ is anti-Hermitian,
+\begin{equation}\label{eq:dbl-comm-vec}
+\frac{1}{4}\langle \psi, [A-B, [A,B]]\psi \rangle = \frac{1}{2}\ReOp\langle (A-B)\psi, [A,B]\psi \rangle \ge -\frac{1}{2}\|(A-B)\psi\|\,\|[A,B]\psi\|.
+\end{equation}
+For the defect anticommutators, write $\{\Delta_A, I + B\} = 2\Delta_A + \{\Delta_A, B\}$. Since $0 \le \Delta_A \le I$, we have $\Delta_A^2 \le \Delta_A$, so $\|\Delta_A \psi\| \le \sqrt{d_A}$, while $\|B\psi\| = \sqrt{\langle \psi, B^2\psi\rangle} = \sqrt{1 - d_B}$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:defect-cs}
+\frac{1}{4}\langle \psi, (2\Delta_A + \{\Delta_A, B\})\psi \rangle = \frac{1}{2}d_A + \frac{1}{2}\ReOp\langle \Delta_A\psi, B\psi\rangle \ge \frac{1}{2}d_A - \frac{1}{2}\sqrt{d_A(1 - d_B)},
+\end{equation}
+and symmetrically $\frac{1}{4}\langle \psi, \{\Delta_B, I+A\}\psi \rangle \ge \frac{1}{2}d_B - \frac{1}{2}\sqrt{d_B(1 - d_A)}$. Setting $d_A = \sin^2\theta_1$, $d_B = \sin^2\theta_2$ ($\theta_1, \theta_2 \in [0, \pi/2]$) gives $\sqrt{d_A(1-d_B)} + \sqrt{d_B(1-d_A)} = \sin(\theta_1+\theta_2)$; equivalently, in purely algebraic variables $s := d_A + d_B \in [0, 2]$, by Cauchy--Schwarz
+\begin{equation}\label{eq:amgm-step}
+\big(\sqrt{d_A(1-d_B)} + \sqrt{d_B(1-d_A)}\big)^2 \le (d_A + d_B)\big((1-d_B) + (1-d_A)\big) = s(2 - s),
+\end{equation}
+and the exact algebraic identity (whose homogenized integer counterpart with residual $q^2 - 2M^2 \ge 0$, certifying $c_0 \ge (3 - q/M)/2$ for every rational upper bound $q/M \ge \sqrt{2}$, is machine-checked in Lean~4 as \texttt{hoelbling\_am\_gm\_floor\_identity} and \texttt{hoelbling\_am\_gm\_floor\_nonneg})
+\begin{equation}\label{eq:amgm-exact}
+2\Big((s + \sqrt{2} - 1)^2 - s(2 - s)\Big) = (2s - 2 + \sqrt{2})^2 \ge 0
+\end{equation}
+shows $1 + \frac{s}{2} - \frac{1}{2}\sqrt{s(2-s)} \ge \frac{3 - \sqrt{2}}{2}$ for all $s \in [0, 2]$ (attained at $s = 1 - 1/\sqrt{2}$). Substituting into~\eqref{eq:deg1-step1} proves~\eqref{eq:deg1-floor}.
+
+For the resolvent family~\eqref{eq:resolvent-floor}, fix $\mu > 0$ and set $X_\mu := X + \mu I \ge \mu I$. Since $0 \le Y \le 2I$,
+\begin{equation}\label{eq:res-shift}
+\{X, Y\} = \{X_\mu, Y\} - 2\mu Y \ge 2 X_\mu^{1/2} Y X_\mu^{1/2} + \big[X_\mu^{1/2}, [X_\mu^{1/2}, Y]\big] - 4\mu I \ge \big[X_\mu^{1/2}, [X_\mu^{1/2}, Y]\big] - 4\mu I.
+\end{equation}
+Using the norm-convergent Bochner integral $X_\mu^{1/2} = \frac{1}{\pi}\int_0^\infty \frac{X_\mu}{X_\mu + \lambda}\,\frac{d\lambda}{\sqrt{\lambda}}$ and the identity $[X_\mu(X_\mu+\lambda)^{-1}, Y] = \lambda (X_\mu+\lambda)^{-1} [X, Y] (X_\mu+\lambda)^{-1}$, we obtain
+\begin{equation}\label{eq:res-comm}
+\big\|[X_\mu^{1/2}, Y]\big\|_{\op} \le \frac{\|[A, B]\|_{\op}}{\pi}\int_0^\infty \frac{\sqrt{\lambda}}{(\mu + \lambda)^2}\,d\lambda = \frac{\|[A, B]\|_{\op}}{2\sqrt{\mu}}.
+\end{equation}
+Finally, because $\spec(X_\mu^{1/2}) \subseteq [\sqrt{\mu}, \sqrt{2+\mu}]$, subtracting the scalar midpoint $m_\mu := \frac{1}{2}(\sqrt{2+\mu} + \sqrt{\mu})$ gives $\|X_\mu^{1/2} - m_\mu I\|_{\op} \le \frac{1}{2}(\sqrt{2+\mu} - \sqrt{\mu})$, so
+\begin{align}
+\big\|\big[X_\mu^{1/2}, [X_\mu^{1/2}, Y]\big]\big\|_{\op}
+&= \big\|\big[X_\mu^{1/2} - m_\mu I,\; [X_\mu^{1/2}, Y]\big]\big\|_{\op} \nonumber\\
+&\le (\sqrt{2+\mu} - \sqrt{\mu})\,\big\|[X_\mu^{1/2}, Y]\big\|_{\op}
+\le \frac{\sqrt{2+\mu} - \sqrt{\mu}}{2\sqrt{\mu}}\,\|[A, B]\|_{\op}, \label{eq:res-dbl}
+\end{align}
+completing the proof of~\eqref{eq:resolvent-floor}.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:admissibility}}{1.3}: Gap-Free Spectral Bounds}\label{sec:admissibility}
+
+Let us first record the exact expansions of $A_2(r, 1)^\dagger A_2(r, 1)$ (for all even $d = 2k \ge 2$) and $A_1(r, 1)^\dagger A_1(r, 1)$ ($d = 4$). Using $\eta_\mu \nabla_\nu = (-1)^{\mathbf{1}_{\nu < \mu}} \nabla_\nu \eta_\mu$ and $D_{\st}^\dagger = -D_{\st}$,
+\begin{equation}\label{eq:Dst-sq}
+D_{\st}^\dagger D_{\st} = \sum_{\mu=1}^d S_\mu^2 - \sum_{1 \le \nu < \mu \le d} \eta_\mu \eta_\nu [\nabla_\mu, \nabla_\nu]
+= \sum_{\mu=1}^d S_\mu^2 + \sum_{1 \le \nu < \mu \le d} \eta_\mu \eta_\nu [S_\mu, S_\nu].
+\end{equation}
+Because $\|S_\mu\|_{\op} \le 1$ and $\|[S_\mu, S_\nu]\|_{\op} \le \varepsilon$ by~\eqref{eq:HP-cs}, taking the operator norm of~\eqref{eq:Dst-sq} immediately yields $D_{\st}^\dagger D_{\st} \le (d + n_d \varepsilon) I$, hence $\|D_{\st}\|_{\op} \le \sqrt{d + n_d \varepsilon}$. By the triangle inequality on~\eqref{eq:A2-def}--\eqref{eq:A1-def} (using $\|M_d^{(2)}\|_{\op} \le 1$ and $\|M^{(1)}\|_{\op} \le 2$), this proves the sharpened upper spectral bounds~\eqref{eq:upper-sharp} of Theorem~\ref{thm:admissibility}(c).
+
+To handle arbitrary $r > 0$ and $s \in (0, 2)$ without either CHZ's Error~\ref{thm:chz-gaps}(c) or the $|1 - s| < 1/r$ clipping loss that arises if one first clips $r^2 \ge 1$ at $s = 1$ and then applies the reverse triangle inequality in $s$, we combine two elementary Hilbert-space inequalities:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Reverse triangle inequality from $s = 1$:} Since $A_j(r, s) = A_j(r, 1) + r(1 - s)I$ ($j \in \{1, 2\}$), for every unit vector $\psi \in \mathcal{H}$,
+\begin{equation}\label{eq:rev-tri}
+\|A_j(r, s)\psi\| = \|A_j(r, 1)\psi + r(1-s)\psi\| \ge \big(\|A_j(r, 1)\psi\| - r a\big)_+ \qquad (a := |1 - s|).
+\end{equation}
+\item \emph{Direct Young $s$-shift decomposition (all $r > 0$, all $s \in (0, 2)$):} Because $D_{\st}^\dagger = -D_{\st}$ is anti-Hermitian while $(1 - s)I$ is Hermitian and central, there is \emph{zero} cross term between $D_{\st}$ and $r(1-s)I$ in $A_j(r, s)^\dagger A_j(r, s)$. Writing $M := M_d^{(2)}$ (for Adams) or $M := I + M^{(1)}$ (for Hoelbling), for any unit vector $\psi \in \mathcal{H}$ set $t := \|M\psi\| \ge 0$. By the reverse triangle inequality on the Hermitian mass operator alone, $\|((1-s)I + M)\psi\| \ge (t - a)_+$. Moreover, for \emph{every} $t \ge 0$, $a \ge 0$, and $\lambda \in (0, 1)$,
+\begin{equation}\label{eq:young-s}
+(t - a)_+^2 \ge (1 - \lambda) t^2 - (\lambda^{-1} - 1) a^2.
+\end{equation}
+Indeed, for $t \ge a$, $(t - a)^2 - \big((1-\lambda)t^2 - (\lambda^{-1}-1)a^2\big) = \lambda(t - \lambda^{-1}a)^2 \ge 0$ (machine-checked in cleared-denominator form in Lean~4 as \texttt{young\_s\_shift\_nonneg}); for $0 \le t < a$, $(1-\lambda)t^2 - (\lambda^{-1}-1)a^2 \le (2 - \lambda - \lambda^{-1})a^2 = -\lambda^{-1}(1-\lambda)^2 a^2 \le 0 = (t - a)_+^2$. Multiplying~\eqref{eq:young-s} by $r^2$, setting $w := \min(1, r^2(1-\lambda)) \in (0, 1]$ and $P_{\mathrm{Y}} := r^2(\lambda^{-1} - 1)a^2$, yields
+\begin{equation}\label{eq:young-split}
+X + r^2\|((1-s)I + M)\psi\|^2 \ge w(X + \|M\psi\|^2) + (1 - w) X - P_{\mathrm{Y}}.
+\end{equation}
+Choosing $\lambda_* := \max(a, 1 - r^{-2}) \in [0, 1)$ (with $\lambda_* = 0$ when $s = 1, r \le 1$, covered by the $\lambda = 0$ convention in~\eqref{eq:w-py-def}) gives $w - P_{\mathrm{Y}} = r^2(1-a)^2 > 0$ when $r^2(1-a) \le 1$ and $w - P_{\mathrm{Y}} = 1 - \frac{r^2 a^2}{r^2 - 1} > 0$ when $r^2(1-a) > 1$ (since $a < 1 - r^{-2} < \sqrt{1 - r^{-2}}$), ensuring strict positivity at $\varepsilon = 0$ for \emph{every} $r > 0$ and \emph{every} $s \in (0, 2)$.
+\end{enumerate}
+
+For any unit vector $\psi \in \mathcal{H}$, define the directional kinetic and cosine amplitudes
+\begin{equation}\label{eq:u-c-vec}
+u_\mu := \|S_\mu \psi\| \in [0, 1], \qquad c_\mu := \|C_\mu \psi\| = \sqrt{1 - u_\mu^2} \in [0, 1], \qquad X := \sum_{\mu=1}^d u_\mu^2 \in [0, d],
+\end{equation}
+and denote the symmetric-profile values by $u_X := \sqrt{X/d}$ and $c_X := \sqrt{1 - X/d}$. We will use the following elementary asymmetric-to-symmetric reduction lemma throughout.
+
+\begin{lemma}[Cauchy--Schwarz and Jensen Reductions for Arbitrary $(u_1, \dots, u_d)$]\label{lem:jensen}
+For any $u_1, \dots, u_d \in [0, 1]$ with $c_\mu = \sqrt{1 - u_\mu^2}$ and $\sum_{\mu=1}^d u_\mu^2 = X$,
+\begin{align}
+\sum_{\mu=1}^d u_\mu c_\mu &\le d\, u_X c_X, \qquad
+\sum_{\substack{\mu, \nu = 1 \\ \mu \neq \nu}}^d u_\mu c_\nu \le d(d-1)\, u_X c_X, \qquad
+\sum_{\substack{\mu, \nu = 1 \\ \mu \neq \nu}}^d c_\mu c_\nu \le d(d-1)\, c_X^2. \label{eq:jensen-1}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $t_\mu := u_\mu^2 \in [0, 1]$, so $\sum_{\mu=1}^d t_\mu = X$. The map $t \mapsto \sqrt{t(1-t)}$ is concave on $[0, 1]$, so Jensen's inequality gives $\sum_\mu u_\mu c_\mu = \sum_\mu \sqrt{t_\mu(1-t_\mu)} \le d\sqrt{(X/d)(1-X/d)} = d\,u_X c_X$. For each unordered pair $\{\mu, \nu\}$, Cauchy--Schwarz gives $u_\mu c_\nu + u_\nu c_\mu \le \sqrt{(t_\mu + t_\nu)(2 - t_\mu - t_\nu)}$, which is concave in $s_{\mu\nu} := t_\mu + t_\nu \in [0, 2]$; summing over all $\binom{d}{2}$ pairs (whose average $s_{\mu\nu}$ is $2X/d$) and applying Jensen yields the second bound. Finally, AM-GM gives $c_\mu c_\nu \le \frac{1}{2}(c_\mu^2 + c_\nu^2) = 1 - \frac{1}{2}(t_\mu + t_\nu)$, and summing over all $d(d-1)$ ordered pairs gives the third bound.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:admissibility}}{1.3}(a): Adams Two-Flavor Kernel in All Even \texorpdfstring{$d = 2k$}{d = 2k}}\label{sec:proof-adams}
+
+For $A_2(r, s) = D_{\st} + r((1 - s)I + M_d^{(2)})$ (with $M_d^{(2)} = (-i)^k \chi_d C$, $(M_d^{(2)})^2 = C^2$), expanding $A_2(r, s)^\dagger A_2(r, s)$ using~\eqref{eq:Dst-sq} and the exact phase commutation
+\begin{equation}\label{eq:M2-comm-exact}
+[M_d^{(2)}, \eta_\mu \nabla_\mu] = (-i)^k (-1)^{\mu+1} \chi_d \eta_\mu [C, \nabla_\mu] = i(-i)^k (-1)^{\mu+1} \chi_d \eta_\mu [C, S_\mu]
+\end{equation}
+(verified in Section~\ref{sec:setup}: both $\nabla_\mu \chi_d = (-1)^{\mu+1}\chi_d\nabla_\mu$ and $C\eta_\mu = (-1)^{\mu+1}\eta_\mu C$ produce the same sign $(-1)^{\mu+1}$) gives
+\begin{align}
+A_2(r, s)^\dagger A_2(r, s) &= \sum_{\mu=1}^d S_\mu^2 + r^2\big((1-s)I + M_d^{(2)}\big)^2 \nonumber\\
+&\quad + \sum_{\nu < \mu} \eta_\mu \eta_\nu [S_\mu, S_\nu] + r\sum_{\mu=1}^d i(-i)^k(-1)^{\mu+1} \chi_d \eta_\mu [C, S_\mu]. \label{eq:A2-expand}
+\end{align}
+Applying~\eqref{eq:young-split} (with $w = w(r, \lambda)$ and $P_{\mathrm{Y}} = P_{\mathrm{Y}}(r, s, \lambda)$, reducing at $s = 1, \lambda = 0$ to $w = \min(1, r^2), P_{\mathrm{Y}} = 0$), for every unit vector $\psi \in \mathcal{H}$,
+\begin{equation}\label{eq:A2-split}
+\langle \psi, A_2(r, s)^\dagger A_2(r, s)\psi \rangle \ge w(X + \|C\psi\|^2) + (1 - w)X - P_{\mathrm{Y}} - \mathcal{E}_{\mathrm{II+IV}}(\psi),
+\end{equation}
+and simultaneously (dropping $r^2((1-s)I + M_d^{(2)})^2 \ge 0$), $\langle \psi, A_2(r, s)^\dagger A_2(r, s)\psi \rangle \ge X - \mathcal{E}_{\mathrm{II+IV}}(\psi)$, where
+\begin{equation}\label{eq:E-II-IV}
+\mathcal{E}_{\mathrm{II+IV}}(\psi) := \left|\sum_{\mu < \nu} \langle \psi, \eta_\nu \eta_\mu [S_\nu, S_\mu]\psi \rangle\right| + r\sum_{\mu=1}^d \big|\langle \psi, \chi_d \eta_\mu [C, S_\mu]\psi \rangle\big|.
+\end{equation}
+
+\paragraph{Step 1: Exact telescoping SOS bound on $X + \|C\psi\|^2$.}
+By Theorem~\ref{thm:primitives}(b) (Eqs.~\eqref{eq:op-conv}--\eqref{eq:telesc}),
+\begin{equation}\label{eq:XC-step1}
+X + \|C\psi\|^2 \ge 1 - \sigma_d^2 \varepsilon^2 + \frac{1}{d!}\sum_{\pi \in S_d}\sum_{k=1}^d \Big(\|S_{\pi(k)}\psi\|^2 - \|S_{\pi(k)} W_{\pi,k}\psi\|^2\Big).
+\end{equation}
+Write $S_{\pi(k)} W_{\pi,k}\psi = W_{\pi,k} S_{\pi(k)}\psi + [S_{\pi(k)}, W_{\pi,k}]\psi$. Since $\|W_{\pi,k}\|_{\op} \le 1$, we have $\|W_{\pi,k} S_{\pi(k)}\psi\| \le \|S_{\pi(k)}\psi\| = u_{\pi(k)}$, so
+\begin{equation}\label{eq:telesc-diff}
+\|S_{\pi(k)}\psi\|^2 - \|S_{\pi(k)} W_{\pi,k}\psi\|^2
+\ge -2 u_{\pi(k)}\,\big\|[S_{\pi(k)}, W_{\pi,k}]\psi\big\| - \big\|[S_{\pi(k)}, W_{\pi,k}]\psi\big\|^2.
+\end{equation}
+For the quadratic term, $W_{\pi,k}$ is a product of $m = d - k$ contractions $C_{\pi(j)}$, so $\|[S_{\pi(k)}, W_{\pi,k}]\|_{\op} \le m\varepsilon$; averaging $m^2$ uniformly over $k \in \{1,\dots,d\}$ for each of the $d$ directions yields $\sum_{m=0}^{d-1} m^2 \varepsilon^2 = \frac{(d-1)d(2d-1)}{6}\varepsilon^2$, so the total quadratic penalty is $Q_d \varepsilon^2 = (\sigma_d^2 + \frac{(d-1)d(2d-1)}{6})\varepsilon^2$. (In $d = 2$, $C = C_{12} = \frac{1}{2}(C_1 C_2 + C_2 C_1)$, so the exact quadratic terms are $-\frac{1}{4}\|[C_1, C_2]\psi\|^2 - \frac{1}{2}\|[S_1, C_2]\psi\|^2 - \frac{1}{2}\|[C_1, S_2]\psi\|^2 \ge -\frac{1}{2}\varepsilon^2 = -Q_2 \varepsilon^2$ by~\eqref{eq:hp-vec}.)
+
+For the linear term in~\eqref{eq:telesc-diff}, expand $[S_{\pi(k)}, W_{\pi,k}] = \sum_{j=k+1}^d C_{\pi(k+1)}\cdots[S_{\pi(k)}, C_{\pi(j)}]\cdots C_{\pi(d)}$:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Rightmost factor ($j = d$, for $k \le d-1$):} $[S_{\pi(k)}, C_{\pi(d)}]$ acts \emph{directly on $\psi$}. For every ordered pair $(\mu, \nu)$ ($\mu \neq \nu$), $\pi(d) = \nu$ occurs with probability $1/d$ over $\pi \in S_d$, and conditioned on $\pi(d) = \nu$ the index $\mu$ occurs at some $k \le d-1$ with probability $1$. Thus the rightmost contribution is bounded by
+\begin{equation}\label{eq:telesc-right}
+\frac{2}{d}\sum_{\mu \neq \nu} u_\mu \,\|[S_\mu, C_\nu]\psi\|.
+\end{equation}
+\item \emph{Non-rightmost factors ($k+1 \le j \le d-1$, present only for $d \ge 4$):} In each such term, $C_{\pi(d)}$ acts on $\psi$ on the right, contributing at most $\varepsilon\|C_{\pi(d)}\psi\| = \varepsilon c_{\pi(d)}$. For fixed $\mu$ and $\nu = \pi(d) \neq \mu$, there are $\frac{1}{d(d-1)}\sum_{m=2}^{d-1}(m-1) = \frac{d-2}{2d}$ expected non-rightmost factors per ordered pair $(\mu, \nu)$. Multiplying by $2 u_\mu$ and summing over $\mu \neq \nu$ via Lemma~\ref{lem:jensen} gives
+\begin{equation}\label{eq:telesc-nonright}
+\frac{d-2}{d}\sum_{\mu \neq \nu} u_\mu c_\nu\,\varepsilon \le (d-2)(d-1)\,u_X c_X\,\varepsilon.
+\end{equation}
+\end{itemize}
+
+\paragraph{Step 2: Coupled Hadamard--Parseval bound on Term~II, Term~IV, and~\eqref{eq:telesc-right}.}
+Expand $[C, S_\nu] = \frac{1}{d!}\sum_{\pi \in S_d}\sum_{j=1}^d C_{\pi(1)}\cdots [C_{\pi(j)}, S_\nu]\cdots C_{\pi(d)}$. Fix an unordered plane $\{\mu, \nu\}$ ($\mu < \nu$) and classify each appearance of $K_{\mu\nu}^{(3)} := [C_\mu, S_\nu]$ and $K_{\mu\nu}^{(4)} := [S_\mu, C_\nu]$ by the position $j \in \{1, \dots, d\}$ of the differentiated factor:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Boundary positions $j = 1$ and $j = d$ (probability $2/d$):} At $j = d$, $K_{\mu\nu}^{(3)}$ acts directly on $\psi$ on the right, while the left product $L_d = C_{\pi(1)}\cdots C_{\pi(d-1)}$ acts on $\chi_d\eta_\nu\psi$ with $\|L_d^\dagger \chi_d\eta_\nu\psi\| \le \|C_{\pi(1)}\chi_d\eta_\nu\psi\| = c_{\pi(1)}$ (because $\chi_d\eta_\nu$ is diagonal with $\pm 1$ entries and commutes/anticommutes with $C_{\pi(1)}$ up to a global sign, preserving norms). At $j = 1$, shifting $(K_{\mu\nu}^{(3)})^\dagger = -K_{\mu\nu}^{(3)}$ to the left gives $\|K_{\mu\nu}^{(3)}\chi_d\eta_\nu\psi\| = \|K_{\mu\nu}^{(3)}\psi\|$ multiplied by $\|R_1\psi\| \le c_{\pi(d)}$. Averaging uniformly over the $d-1$ remaining indices $\alpha \neq \mu$, the combined boundary weight on $\|K_{\mu\nu}^{(3)}\psi\|$ from Term~IV is $\frac{2}{d} r \bar{c}_\mu$, where $\bar{c}_\mu := \frac{1}{d-1}\sum_{\alpha \neq \mu} c_\alpha$, and identically $\frac{2}{d} r \bar{c}_\nu$ on $\|K_{\mu\nu}^{(4)}\psi\|$.
+
+Combining Term~II (weight $1$ on $\|K_{\mu\nu}^{(2)}\psi\|$), boundary Term~IV, and the rightmost telescoping term~\eqref{eq:telesc-right} (weighted by $w$), Hadamard--Parseval~\eqref{eq:HP-cs} on each plane $\{\mu, \nu\}$ followed by Cauchy--Schwarz across the $n_d = \binom{d}{2}$ planes gives
+\begin{equation}\label{eq:hp-planes}
+\sum_{\mu < \nu} \sqrt{1 + \Big(\tfrac{2}{d} r \bar{c}_\mu + \tfrac{2}{d} w u_\nu\Big)^2 + \Big(\tfrac{2}{d} r \bar{c}_\nu + \tfrac{2}{d} w u_\mu\Big)^2}\;\varepsilon
+\le n_d \sqrt{1 + 2\Big(\tfrac{2}{d} r c_X + \tfrac{2}{d} w u_X\Big)^2}\;\varepsilon.
+\end{equation}
+Indeed, expanding the sum inside the square root over all $d(d-1)$ ordered pairs $(\mu, \nu)$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item By Cauchy--Schwarz, $\bar{c}_\mu^2 \le \frac{1}{d-1}\sum_{\alpha\neq\mu} c_\alpha^2$, so $\sum_{\mu\neq\nu}\bar{c}_\mu^2 = (d-1)\sum_\mu \bar{c}_\mu^2 \le (d-1)\sum_\mu c_\mu^2 = d(d-1) c_X^2$.
+\item $\sum_{\mu\neq\nu} u_\nu^2 = (d-1)X = d(d-1) u_X^2$.
+\item For the cross sum, $\sum_{\mu\neq\nu} \bar{c}_\mu u_\nu = \frac{1}{d-1}\big((d-1)\sum_\alpha c_\alpha u_\alpha + (d-2)\sum_{\alpha\neq\nu} c_\alpha u_\nu\big) \le d(d-1) u_X c_X$ by Lemma~\ref{lem:jensen}.
+\end{enumerate}
+Summing (1)--(3) yields $n_d + 2 n_d (\frac{2}{d} r c_X + \frac{2}{d} w u_X)^2$, proving~\eqref{eq:hp-planes} for every asymmetric $(u_1, \dots, u_d) \in [0,1]^d$. (Without the telescoping term, setting $w = 0$ in~\eqref{eq:hp-planes} yields the corresponding term in $\widetilde{E}_d^{(2\mathrm{f})}$.)
+
+\item \emph{Interior positions $2 \le j \le d-1$ (present for $d \ge 4$):}
+Fix an unordered plane $\{\mu, \nu\}$ ($\mu < \nu$). At $j = d-1$, each choice of rightmost factor $\alpha = \pi(d)$ ($\alpha \neq \mu$ for $K_{\mu\nu}^{(3)}$, $\alpha \neq \nu$ for $K_{\mu\nu}^{(4)}$) occurs with probability $\frac{1}{d(d-1)}$, and the leftmost factor acting on $\chi_d\eta\psi$ has average norm $L_{\mu,\alpha} := \frac{1}{d-2}\sum_{\beta \notin \{\mu,\alpha\}} c_\beta$ (respectively $L_{\nu,\alpha}$). For each of the $d - 2$ indices $\alpha \notin \{\mu, \nu\}$, \emph{both} $K_{\mu\nu}^{(3)}$ and $K_{\mu\nu}^{(4)}$ act on the exact same vector $C_\alpha \psi$, so Hadamard--Parseval~\eqref{eq:HP-cs} on $C_\alpha\psi$ followed by AM-GM and Cauchy--Schwarz gives
+\begin{equation}\label{eq:interior-hp}
+\frac{1}{d(d-1)}\sqrt{L_{\mu,\alpha}^2 + L_{\nu,\alpha}^2}\,c_\alpha \varepsilon
+\le \frac{\sqrt{2}}{2\,d(d-1)}\!\left(\frac{L_{\mu,\alpha}^2 + L_{\nu,\alpha}^2}{2} + c_\alpha^2\right)\!\varepsilon,
+\end{equation}
+which sums over all $\binom{d}{2}(d-2)$ triples $(\{\mu,\nu\}, \alpha)$ by $S_d$-symmetry to $\frac{1}{d}\frac{(d-2)\sqrt{2}}{d-1} n_d c_X^2 \varepsilon$. The two unpaired choices ($\alpha = \nu$ for $K_{\mu\nu}^{(3)}$ and $\alpha = \mu$ for $K_{\mu\nu}^{(4)}$) contribute $\frac{2}{d(d-1)} n_d c_X^2 \varepsilon$ by AM-GM, totaling $\frac{1}{d}\frac{(d-2)\sqrt{2} + 2}{d-1} n_d c_X^2 \varepsilon$ at $j = d-1$. At $j = 2$, shifting $(K_{\mu\nu}^{(3)})^\dagger = -K_{\mu\nu}^{(3)}$ and $(K_{\mu\nu}^{(4)})^\dagger = -K_{\mu\nu}^{(4)}$ to act on the left yields identical norms because every term in $[C_\mu, S_\nu]$ or $[S_\mu, C_\nu]$ shifts only coordinates $x_\mu, x_\nu$ by $\pm 1$ and therefore commutes or anticommutes with any diagonal sign operator $\chi_d\eta_\rho$ up to a single global sign, giving $\|K_{\mu\nu}^{(3)} C_\alpha \chi_d\eta_\nu \psi\| = \|K_{\mu\nu}^{(3)} C_\alpha\psi\|$ and $\|K_{\mu\nu}^{(4)} C_\alpha \chi_d\eta_\mu \psi\| = \|K_{\mu\nu}^{(4)} C_\alpha\psi\|$. Thus $j = 2$ doubles the near-boundary contribution to $\frac{2}{d}\frac{(d-2)\sqrt{2} + 2}{d-1} n_d c_X^2 \varepsilon$. Each of the $d - 4$ deeper interior positions $3 \le j \le d-2$ (absent for $d = 4$) contributes at most $\frac{2}{d} n_d c_X^2 \varepsilon$ via AM-GM $c_\beta c_\alpha \le \frac{1}{2}(c_\beta^2 + c_\alpha^2)$. Summing all interior positions yields $n_d \kappa_d r c_X^2 \varepsilon$.
+\end{itemize}
+Combining Steps~1--2 with~\eqref{eq:A2-split} and~\eqref{eq:rev-tri} completes the proof of Theorem~\ref{thm:admissibility}(a).
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:admissibility}}{1.3}(b): Hoelbling Single-Flavor Kernel (\texorpdfstring{$d = 4$}{d = 4})}\label{sec:proof-hoelbling}
+
+For $A_1(r, s) = D_{\st} + r((1 - s)I + (I + M_{12} + M_{34}))$, expanding $A_1(r, s)^\dagger A_1(r, s)$ via~\eqref{eq:Dst-sq} and~\eqref{eq:M12-comm-exact} gives
+\begin{equation}\label{eq:A1-expand}
+A_1(r, s)^\dagger A_1(r, s) = \sum_{\mu=1}^4 S_\mu^2 + r^2\big((2 - s)I + M_{12} + M_{34}\big)^2 + \sum_{\nu < \mu} \eta_\mu\eta_\nu [S_\mu, S_\nu] + r[M^{(1)}, D_{\st}].
+\end{equation}
+Set $A := M_{12}$, $B := M_{34}$, $\Delta_A := I - M_{12}^2 = I - C_{12}^2$, $\Delta_B := I - M_{34}^2 = I - C_{34}^2$, $X_{12} := u_1^2 + u_2^2$, and $X_{34} := u_3^2 + u_4^2$ ($X = X_{12} + X_{34}$). Applying~\eqref{eq:young-split} (with $w = w(r, \lambda)$ and $P_{\mathrm{Y}} = P_{\mathrm{Y}}(r, s, \lambda)$) gives
+\begin{align}
+X + r^2\|((2-s)I + A + B)\psi\|^2 &\ge w\Big((X_{12} - \langle\psi,\Delta_A\psi\rangle) + (X_{34} - \langle\psi,\Delta_B\psi\rangle) \nonumber\\
+&\qquad + \langle\psi, ((I+A+B)^2 + \Delta_A + \Delta_B)\psi\rangle\Big) + (1 - w)X - P_{\mathrm{Y}}. \label{eq:A1-decomp}
+\end{align}
+By our exact $d = 2$ identity (Theorem~\ref{thm:primitives}(b) applied separately to the $(1,2)$ and $(3,4)$ planes, with $Q_2 = \frac{1}{2}$),
+\begin{align}
+X_{12} - \langle \psi, \Delta_A\psi \rangle &\ge -\frac{1}{2}\varepsilon^2 - u_1\|[S_1, C_2]\psi\| - u_2\|[C_1, S_2]\psi\|, \label{eq:ho-2d-12}\\
+X_{34} - \langle \psi, \Delta_B\psi \rangle &\ge -\frac{1}{2}\varepsilon^2 - u_3\|[S_3, C_4]\psi\| - u_4\|[C_3, S_4]\psi\|. \label{eq:ho-2d-34}
+\end{align}
+Now inspect the cross commutator $r[M^{(1)}, D_{\st}] = r\sum_{\mu=1}^4 ([M_{12}, \eta_\mu\nabla_\mu] + [M_{34}, \eta_\mu\nabla_\mu])$ using~\eqref{eq:M12-comm-exact}:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Diagonal planes $(1,2)$ and $(3,4)$:} On plane $(1,2)$, Term~II has weight $1$ on $\|K_{12}^{(2)}\psi\|$, Term~IV contributes $r c_1$ on $\|K_{12}^{(4)}\psi\|$ (from $[C_{12}, \nabla_1] = \frac{1}{2}\{C_1, [C_2, \nabla_1]\}$) and $r c_2$ on $\|K_{12}^{(3)}\psi\|$, and~\eqref{eq:ho-2d-12} adds $w u_1$ on $\|K_{12}^{(4)}\psi\|$ and $w u_2$ on $\|K_{12}^{(3)}\psi\|$ (pairing the \emph{same} coordinate index in each weight!). Applying Hadamard--Parseval~\eqref{eq:HP-cs} on $(1,2)$ and $(3,4)$ and Cauchy--Schwarz across these two planes yields
+\begin{equation}\label{eq:ho-diag-hp}
+\sum_{(a,b)\in\{(1,2),(3,4)\}} \sqrt{1 + (r c_a + w u_a)^2 + (r c_b + w u_b)^2}\;\varepsilon
+\le 2\sqrt{1 + 2(r c_X + w u_X)^2}\;\varepsilon,
+\end{equation}
+because $\sum_{\mu=1}^4 c_\mu^2 = 4 c_X^2$, $\sum_{\mu=1}^4 u_\mu^2 = 4 u_X^2$, and $\sum_{\mu=1}^4 c_\mu u_\mu \le 4 c_X u_X$ by Lemma~\ref{lem:jensen}.
+\item \emph{Cross planes $(a, b) \in \{1, 2\} \times \{3, 4\}$ (4 planes):} For each cross pair $(a, b)$, let $a' \in \{1,2\}\setminus\{a\}$ and $b' \in \{3,4\}\setminus\{b\}$. Term~II has weight $1$ on $\|K_{ab}^{(2)}\psi\|$, $[M_{12}, \eta_b\nabla_b]$ contributes $r c_{a'}$ on $\|K_{ab}^{(3)}\psi\|$, and $[M_{34}, \eta_a\nabla_a]$ contributes $r c_{b'}$ on $\|K_{ab}^{(4)}\psi\|$.
+
+Now apply~\eqref{eq:deg1-floor} of Theorem~\ref{thm:primitives}(c) to $\langle \psi, ((I+A+B)^2 + \Delta_A + \Delta_B)\psi\rangle$, which produces the floor $c_0 = \frac{3-\sqrt{2}}{2}$ minus $\frac{1}{2}w\|(A-B)\psi\|\,\|[A,B]\psi\|$. Observe first that
+\begin{equation}\label{eq:AminusB-bound}
+\frac{1}{2}\|(A - B)\psi\| \le \frac{1}{2}\big(\|C_{12}\psi\| + \|C_{34}\psi\|\big) \le \frac{1}{4}(c_1 + c_2 + c_3 + c_4) \le \sqrt{\frac{1}{4}\sum_{\mu=1}^4 c_\mu^2} = c_X.
+\end{equation}
+Second, since $C_{12}$ commutes with $\eta_{34}$ and $C_{34}$ commutes with $\eta_{12}$, $[A, B] = -\eta_{12}\eta_{34}[C_{12}, C_{34}]$. In any associative ring, every product commutator admits the two exact four-term telescoping expansions
+\begin{align}
+[X_1 X_2, Y_1 Y_2] &= X_1 [X_2, Y_1] Y_2 + [X_1, Y_1] X_2 Y_2 + Y_1 X_1 [X_2, Y_2] + Y_1 [X_1, Y_2] X_2 \nonumber\\
+&= X_1 [X_2, Y_1] Y_2 + X_1 Y_1 [X_2, Y_2] + [X_1, Y_1] Y_2 X_2 + Y_1 [X_1, Y_2] X_2 \label{eq:prod2-tele}
+\end{align}
+(verified directly by expanding the right-hand sides; machine-checked as \texttt{comm\_prod2\_\allowbreak expand} and \texttt{comm\_prod2\_\allowbreak expand\_rev} in Lean~4). Averaging the two forms of~\eqref{eq:prod2-tele} over the four ordered pairs $(X_1, X_2) \in \{(C_1, C_2), (C_2, C_1)\}$ and $(Y_1, Y_2) \in \{(C_3, C_4), (C_4, C_3)\}$, collecting all four occurrences of each $K_{ab}^{(1)} = [C_a, C_b]$, and setting $C_{a'b'} := \frac{1}{2}(C_{a'}C_{b'} + C_{b'}C_{a'})$ yields the exact symmetric identity (machine-checked over any $*$-ring in Lean~4 as \texttt{comm\_C12\_\allowbreak C34\_sym\_\allowbreak identity}):
+\begin{equation}\label{eq:C12C34-expand}
+[C_{12}, C_{34}] = \frac{1}{4}\sum_{(a,b)\in\{1,2\}\times\{3,4\}} \Big(K_{ab}^{(1)} C_{a'b'} + C_{a'} K_{ab}^{(1)} C_{b'} + C_{b'} K_{ab}^{(1)} C_{a'} + C_{a'b'} K_{ab}^{(1)}\Big).
+\end{equation}
+Since $\|C_{a'b'}\|_{\op} \le 1$, the last term of~\eqref{eq:C12C34-expand} acts with $K_{ab}^{(1)} = [C_a, C_b]$ \emph{directly on $\psi$} with weight $1/4$; multiplying by $w c_X$ places weight $\frac{1}{4}w c_X$ on $\|K_{ab}^{(1)}\psi\|$ inside the Hadamard--Parseval square root of plane $(a, b)$. Because $\|C_{a'b'}\psi\| \le \frac{1}{2}(c_{a'} + c_{b'})$, the remaining three terms of~\eqref{eq:C12C34-expand} for each pair $(a, b)$ contribute at most $\frac{1}{4}\big(\frac{1}{2}(c_{a'} + c_{b'}) + c_{b'} + c_{a'}\big)\varepsilon = \frac{3}{8}(c_{a'} + c_{b'})\varepsilon$. Summing over all four pairs $(a, b) \in \{1, 2\} \times \{3, 4\}$ yields $\frac{3}{4}(c_1 + c_2 + c_3 + c_4)\varepsilon \le 3 c_X \varepsilon$ (by Cauchy--Schwarz), and multiplying by $w c_X$ from~\eqref{eq:AminusB-bound} gives $3 w c_X^2 \varepsilon$ for every asymmetric $(c_1, c_2, c_3, c_4) \in [0, 1]^4$. Summing $1 + r^2(c_{a'}^2 + c_{b'}^2) + \frac{1}{16}w^2 c_X^2$ over the $4$ cross planes and applying Cauchy--Schwarz yields
+\begin{equation}\label{eq:ho-cross-hp}
+\sum_{a \in \{1,2\},\, b \in \{3,4\}} \sqrt{1 + r^2(c_{a'}^2 + c_{b'}^2) + \tfrac{1}{16} w^2 c_X^2}\;\varepsilon
+\le 4\sqrt{1 + 2 r^2 c_X^2 + \tfrac{1}{16} w^2 c_X^2}\;\varepsilon.
+\end{equation}
+\end{itemize}
+Combining~\eqref{eq:A1-decomp}--\eqref{eq:ho-cross-hp} with the trivial bound $X - 6\varepsilon\sqrt{1 + 2r^2 c_X^2}$ (where $w = 0$) proves~\eqref{eq:u1f-poly}. Replacing~\eqref{eq:deg1-floor} by the resolvent bound~\eqref{eq:resolvent-floor} (using $\|[A,B]\|_{\op} \le 4\varepsilon$) yields~\eqref{eq:u1f-res}, and taking the pointwise maximum with~\eqref{eq:rev-tri} completes Theorem~\ref{thm:admissibility}(b).
+
+Table~\ref{tab:thresholds} summarizes the certified thresholds across dimensions and $(r, s)$ parameters. In \texttt{src/interval\_audit.py}, the inner infimum over $X \in [0, d]$ is enclosed rigorously by partitioning $[0, 1]$ into $600$ uniform subintervals $[k/600, (k+1)/600]$ together with $[1, d]$ and evaluating outward-rounded 85-digit \texttt{mpmath.iv} interval lower bounds of both branches ($v_1, v_2$) on each subinterval; for every row, \texttt{certs/interval\_audit.json} records the exact winning branch, $(\lambda, \mu)$ parameters, and verified strictly positive interval margin at $\varepsilon_{\mathrm{lower}}$ (truncated downward in the 6th decimal place). Exact zero-float rational certificates (\texttt{src/exact\_certificates.py}) independently verify $(2,1,1)$ at $41/100$, $(4,1,1)$ at $127/2000$, $(4,1,1/2)$ at $484/10000$ for Adams, and $(4,1,1)$ at $577/10000$ for Hoelbling.
+
+\begin{table}[t]
+\centering
+\caption{Certified gap-free admissibility thresholds (Theorem~\ref{thm:admissibility}, 85-dps \texttt{mpmath.iv}, uniform $600$-interval partition, truncated down) versus CHZ~\cite{CHZ2022} published (unproved) values and exact zero-mode upper bounds (Theorem~\ref{thm:zero-modes}).}
+\label{tab:thresholds}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Operator & $(d, r, s)$ & Gap-free $\varepsilon_{\mathrm{lower}}$ & CHZ~\cite{CHZ2022} pub. & Ratio vs.\ CHZ & Zero-mode $\varepsilon_{\mathrm{upper}}$ \\
+\midrule
+Adams 2f & $(2, 1.0, 1.0)$ & $0.414353$ & n/a & n/a & $\sqrt{2} = 1.41421$ \\
+Adams 2f & $(4, 0.5, 1.0)$ & $0.027924$ & $0.017544^*$ & $1.592\times$ & $\sqrt{2} = 1.41421$ \\
+Adams 2f & $(4, 1.0, 0.5)$ & $0.048450$ & $0.009259^*$ & $5.233\times$ & $2-\sqrt{2} = 0.58579$ \\
+Adams 2f & $(4, 1.0, 1.0)$ & $0.063528$ & $0.037037^*$ & $1.715\times$ & $\sqrt{2} = 1.41421$ \\
+Adams 2f & $(4, 1.0, 1.5)$ & $0.048450$ & $0.009259^*$ & $5.233\times$ & $2-\sqrt{2} = 0.58579$ \\
+Adams 2f & $(4, 1.5, 1.0)$ & $0.052770$ & $0.030303^*$ & $1.741\times$ & $\sqrt{2} = 1.41421$ \\
+Adams 2f & $(4, 1.5, 0.25)$ & $0.008686$ & $0.001894^*$ & $4.586\times$ & $2-\sqrt{3} = 0.26795$ \\
+Adams 2f & $(4, 2.0, 0.5)$ & $0.029990$ & $0.006410^*$ & $4.679\times$ & $2-\sqrt{2} = 0.58579$ \\
+Adams 2f & $(6, 1.0, 1.0)$ & $0.023970$ & n/a & n/a & $\sqrt{2} = 1.41421$ \\
+\midrule
+Hoelbling 1f & $(4, 0.5, 1.0)$ & $0.024413$ & $0.026316^\dagger$ & $0.928\times$ & $1.00000$ \\
+Hoelbling 1f & $(4, 1.0, 0.25)$ & $0.016820$ & $0.003906^\dagger$ & $4.306\times$ & $0.25000$ \\
+Hoelbling 1f & $(4, 1.0, 0.5)$ & $0.039570$ & $0.015625^\dagger$ & $2.532\times$ & $0.50000$ \\
+Hoelbling 1f & $(4, 1.0, 1.0)$ & $0.057715$ & $0.062500^\dagger$ & $0.923\times^\ddagger$ & $1.00000$ \\
+Hoelbling 1f & $(4, 1.0, 1.5)$ & $0.039570$ & $0.015625^\dagger$ & $2.532\times$ & $1.00000$ \\
+Hoelbling 1f & $(4, 1.0, 1.75)$ & $0.016820$ & $0.003906^\dagger$ & $4.306\times$ & $0.50000$ \\
+Hoelbling 1f & $(4, 1.5, 1.0)$ & $0.045668$ & $0.055556^\dagger$ & $0.822\times^\ddagger$ & $1.00000$ \\
+Hoelbling 1f & $(4, 1.5, 0.25)$ & $0.004034$ & $0.003472^\dagger$ & $1.162\times$ & $0.25000$ \\
+Hoelbling 1f & $(4, 2.0, 0.5)$ & $0.021647$ & $0.012500^\dagger$ & $1.732\times$ & $0.50000$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^*$CHZ~\cite{CHZ2022} published Adams formula (unproved $V_\mu V_\nu \ge 0$ steps). $^\dagger$CHZ~\cite{CHZ2022} published Hoelbling formula (subject to all four defects of Theorem~\ref{thm:chz-gaps}; at $(1.5, 0.25)$ our resolvent branch $0.004034$ improves our poly-1 branch $0.002927$ and exceeds CHZ's $1/288 = 0.003472$). $^\ddagger$Compared against CHZ's published (unproved) $1/16$ and $1/18$; relative to the sum-restored triangle denominators $1/24$ ($r=1$) and $1/30$ ($r=1.5$) obtained by restoring Error~\ref{thm:chz-gaps}(d) alone, the ratios are $1.385\times$ and $1.370\times$.
+\end{table}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:zero-modes}}{1.4}: Exact Zero Modes and Brackets}\label{sec:zero-modes}
+
+\subsection{Exact \texorpdfstring{$\mathrm{SU}(2^k)$}{SU(2\^{}k)} and \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Clifford Zero Modes (Theorem~\texorpdfstring{\ref{thm:zero-modes}}{1.4}(a))}\label{sec:zm-clifford}
+
+Let $\gamma_1, \dots, \gamma_d \in \mathrm{U}(2^k)$ ($d = 2k \ge 2$) satisfy $\gamma_\mu^\dagger = \gamma_\mu$, $\Tr(\gamma_\mu) = 0$, and $\{\gamma_\mu, \gamma_\nu\} = 2\delta_{\mu\nu} I$. Set $U_\mu(x) \equiv \exp(i\alpha \gamma_\mu) = c\, I + i s_\alpha\, \gamma_\mu \in \mathrm{SU}(2^k)$ ($c := \cos\alpha$, $s_\alpha := \sin\alpha$, $\alpha \in [0, \pi/2]$). For any $\mu \neq \nu$, write $g_\pm := \gamma_\mu + \gamma_\nu$ (so $g_+^2 = 2I$) and $h := \gamma_\mu\gamma_\nu$ (so $h^2 = -I$ and $g_+ h = -h g_+ = \gamma_\nu - \gamma_\mu$). Expanding
+\begin{align}
+P_{\mu\nu} &= (c + i s_\alpha \gamma_\mu)(c + i s_\alpha \gamma_\nu)(c - i s_\alpha \gamma_\mu)(c - i s_\alpha \gamma_\nu) \nonumber\\
+&= (c^2 - s_\alpha^2 h + i s_\alpha c\, g_+)(c^2 - s_\alpha^2 h - i s_\alpha c\, g_+) \nonumber\\
+&= (c^4 + 2 s_\alpha^2 c^2 - s_\alpha^4)I - 2 s_\alpha^2 c^2 h - 2 i s_\alpha^3 c\,(\gamma_\nu - \gamma_\mu)
+= (1 - 2 s_\alpha^4)I + K_{\mu\nu}, \label{eq:P-clifford}
+\end{align}
+where $K_{\mu\nu} := -2 s_\alpha^2 c^2 \gamma_\mu\gamma_\nu - 2 i s_\alpha^3 c\,(\gamma_\nu - \gamma_\mu)$ is anti-Hermitian and satisfies
+\begin{equation}\label{eq:K-sq}
+K_{\mu\nu}^\dagger K_{\mu\nu} = 4 s_\alpha^4 c^4 I + 4 s_\alpha^6 c^2 (\gamma_\nu - \gamma_\mu)^2
+= 4 s_\alpha^4 c^2 (c^2 + 2 s_\alpha^2) I = 4 s_\alpha^4 (1 - s_\alpha^4) I.
+\end{equation}
+Hence the eigenvalues of $P_{\mu\nu}$ are $\lambda_\pm = (1 - 2 s_\alpha^4) \pm 2 i s_\alpha^2 \sqrt{1 - s_\alpha^4}$, giving $|1 - \lambda_\pm|^2 = (2 s_\alpha^4)^2 + 4 s_\alpha^4(1 - s_\alpha^4) = 4 s_\alpha^4$ (\texttt{clifford\_plaquette\_unitarity} and \texttt{clifford\_plaquette\_norm\_sq} in Lean~4), and thus $\|I - P_{\mu\nu}\|_{\op} = 2\sin^2\alpha$ identically, proving~\eqref{eq:clifford-plaq}.
+
+Now restrict to $2$-periodic states $\psi \in \ell^2((\mathbb{Z}/2\mathbb{Z})^d; \mathbb{C}^{2^k})$ (which embed into every finite even periodic torus and generate Weyl sequences on $\mathbb{Z}^d$). On this $2^d \cdot 2^k$-dimensional space, $T_\mu^+ = X_\mu \otimes U_\mu$ and $T_\mu^- = X_\mu \otimes U_\mu^\dagger$, where $X_\mu$ flips the bit $x_\mu \bmod 2$ (so $X_\mu^2 = I$, $[X_\mu, X_\nu] = 0$). Consequently,
+\begin{equation}\label{eq:CS-clifford}
+C_\mu = \cos\alpha\,(X_\mu \otimes I_{2^k}), \qquad S_\mu = \sin\alpha\,(X_\mu \otimes \gamma_\mu), \qquad
+D_{\st} = i\sin\alpha \sum_{\mu=1}^d (\eta_\mu X_\mu) \otimes \gamma_\mu.
+\end{equation}
+Define $\widetilde{\gamma}_\mu := \eta_\mu X_\mu$ on $\ell^2((\mathbb{Z}/2\mathbb{Z})^d)$. A direct check confirms $\widetilde{\gamma}_\mu^\dagger = \widetilde{\gamma}_\mu$ and $\{\widetilde{\gamma}_\mu, \widetilde{\gamma}_\nu\} = 2\delta_{\mu\nu} I_{2^d}$ (a $2^d$-dimensional Euclidean Clifford representation). Because both $\widetilde{\gamma}_\mu$ and $\gamma_\mu$ anticommute for $\mu \neq \nu$, the $d = 2k$ Hermitian involutions $K_\mu := \widetilde{\gamma}_\mu \otimes \gamma_\mu$ ($K_\mu^2 = I$) \emph{pairwise commute}:
+\begin{equation}\label{eq:K-commute}
+K_\mu K_\nu = (\widetilde{\gamma}_\mu \widetilde{\gamma}_\nu) \otimes (\gamma_\mu \gamma_\nu)
+= (-\widetilde{\gamma}_\nu \widetilde{\gamma}_\mu) \otimes (-\gamma_\nu \gamma_\mu) = K_\nu K_\mu.
+\end{equation}
+We now construct exact joint eigenvectors in the three cases:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item For Adams's two-flavor operator $M_d^{(2)} = (-i)^k \chi_d C$, since all $C_\mu = \cos\alpha\,(X_\mu \otimes I_{2^k})$ commute, $M_d^{(2)} = (\cos^d\alpha)\,(J_d \otimes I_{2^k})$, where $J_d := (-i)^k \chi_d X_1 \cdots X_d$ is a Hermitian involution ($J_d^2 = I$) that commutes with every $\widetilde{\gamma}_\mu$ (by~\eqref{eq:M2-comm-exact}, as $[C, S_\mu] = 0$ on $2$-periodic states with scalar $C_\mu$). Hence $J_d \otimes I_{2^k}$ and $K_1, \dots, K_d$ are $d + 1$ mutually commuting Hermitian involutions on $\mathbb{C}^{2^d} \otimes \mathbb{C}^{2^k}$. Every non-identity product $(J_d \otimes I_{2^k})^a K_1^{b_1}\cdots K_d^{b_d}$ ($a, b_\mu \in \{0, 1\}$, not all zero) is traceless: if $(b_1, \dots, b_d) \neq (0, \dots, 0)$, the second tensor factor $\gamma_1^{b_1}\cdots \gamma_d^{b_d}$ has trace $0$ (including when all $b_\mu = 1$, since $d = 2k$ is even and $\gamma_1\cdots\gamma_d$ is traceless); if $(b_1, \dots, b_d) = (0, \dots, 0)$ and $a = 1$, then $\Tr(J_d) = 0$ because $X_1\cdots X_d$ has zero diagonal. By character orthogonality on $(\mathbb{Z}/2\mathbb{Z})^{d+1}$, all $2^{d+1}$ joint sign patterns $(\sigma_J; \sigma_1, \dots, \sigma_d) \in \{\pm 1\}^{d+1}$ occur with equal multiplicity $2^{d+k}/2^{d+1} = 2^{k-1} \ge 1$.
+In particular, choosing any balanced pattern with $\sum_{\mu=1}^d \sigma_\mu = 0$ (there are $\binom{2k}{k}$ such patterns) and $\sigma_J = -\sgn(1 - s)$ yields a non-trivial joint eigenvector $\psi$ satisfying
+\begin{equation}\label{eq:adams-zm}
+D_{\st}\psi = i\sin\alpha\left(\sum_{\mu=1}^d \sigma_\mu\right)\psi = 0, \qquad
+A_2(r, s)\psi = r\big((1 - s) + \sigma_J \cos^d\alpha\big)\psi = 0
+\end{equation}
+whenever $\cos^d\alpha = |1 - s|$, i.e.\ $\sin^2\alpha = 1 - |1-s|^{2/d}$, at plaquette norm $\varepsilon = 2(1 - |1-s|^{2/d})$.
+\item For Hoelbling's single-flavor operator ($d = 4$, $k = 2$), the operators $J_{12} := i\eta_{12} X_1 X_2$ and $J_{34} := i\eta_{34} X_3 X_4$ are commuting Hermitian involutions that both commute with every $\widetilde{\gamma}_\mu$ ($\mu = 1,2,3,4$). Hence $\{J_{12}\otimes I_4,\; J_{34}\otimes I_4,\; K_1, K_2, K_3, K_4\}$ is a family of $6$ mutually commuting Hermitian involutions on $\mathbb{C}^{64}$ whose non-identity products $(J_{12}\otimes I_4)^{a_1}(J_{34}\otimes I_4)^{a_2} K_1^{b_1}\cdots K_4^{b_4}$ are all traceless (if $(b_1,\dots,b_4) \neq 0$, the second tensor factor $\gamma_1^{b_1}\cdots\gamma_4^{b_4}$ has trace $0$; if $(b_1,\dots,b_4) = 0$ and $(a_1, a_2) \neq (0, 0)$, the shift product $X_1^{a_1} X_2^{a_1} X_3^{a_2} X_4^{a_2}$ has zero diagonal), so all $2^6 = 64$ joint eigenspaces have dimension $1$. Choosing $(\sigma_{12}, \sigma_{34}) = (-1, -1)$ and $(\sigma_1,\sigma_2,\sigma_3,\sigma_4) = (+1,+1,-1,-1)$ gives $D_{\st}\psi = 0$ and
+\begin{equation}\label{eq:ho-zm-su4}
+A_1(r, s)\psi = r\big((2 - s) - 2\cos^2\alpha\big)\psi = 0 \iff \sin^2\alpha = \frac{s}{2} \iff \varepsilon = 2\sin^2\alpha = s.
+\end{equation}
+\item For Hoelbling's single-flavor operator with $s \in (1, 2)$, take the two-plane $\mathrm{SU}(2)$ Clifford links $U_1 = \exp(i\alpha\sigma_1)$, $U_2 = \exp(i\alpha\sigma_2)$, $U_3 = U_4 = I_2$. Then $P_{12}$ has $\|I - P_{12}\|_{\op} = 2\sin^2\alpha$, while all five other plaquettes equal $I_2$. On $2$-periodic states $\mathbb{C}^{16}\otimes\mathbb{C}^2 \cong \mathbb{C}^{32}$, $S_3 = S_4 = 0$, $C_3 = X_3 \otimes I_2$, $C_4 = X_4 \otimes I_2$, $D_{\st} = i\sin\alpha\,(\widetilde{\gamma}_1\otimes\sigma_1 + \widetilde{\gamma}_2\otimes\sigma_2)$, $M_{12} = \cos^2\alpha\,(J_{12}\otimes I_2)$, and $M_{34} = J_{34}\otimes I_2$. The four commuting Hermitian involutions $\{J_{12}\otimes I_2,\; J_{34}\otimes I_2,\; K_1, K_2\}$ have traceless non-identity products (if $(b_1, b_2) \neq (0, 0)$, the second tensor factor $\sigma_1^{b_1}\sigma_2^{b_2}$ is traceless; if $(b_1, b_2) = (0, 0)$ and $(a_1, a_2) \neq (0, 0)$, the shift product $X_1^{a_1}X_2^{a_1}X_3^{a_2}X_4^{a_2}$ has zero diagonal), so by character orthogonality all $2^4 = 16$ joint eigenspaces have dimension $32/16 = 2 \ge 1$. Picking a joint eigenvector with $K_1 = +1$, $K_2 = -1$ (so $D_{\st}\psi = 0$), $J_{12} = +1$, and $J_{34} = -1$ gives
+\begin{align}
+A_1(r, s)\psi &= r\big((2 - s) + \cos^2\alpha - 1\big)\psi = r(2 - s - \sin^2\alpha)\psi = 0 \nonumber\\
+&\iff \sin^2\alpha = 2 - s \iff \varepsilon = 2(2 - s). \label{eq:ho-zm-su2}
+\end{align}
+\end{enumerate}
+
+\subsection{Exact \texorpdfstring{$\mathrm{U}(1)$}{U(1)} \texorpdfstring{$\phi = \pi/2$}{phi = pi/2} Zero Modes at \texorpdfstring{$s = 1$}{s = 1} (Theorem~\texorpdfstring{\ref{thm:zero-modes}}{1.4}(b))}\label{sec:zm-u1}
+
+On the 2D magnetic Bloch fiber~\eqref{eq:fiber-T} at $q = 4$, $p = 1$ ($\phi = \pi/2$, $\varepsilon = |1 - i| = \sqrt{2}$), the $8 \times 8$ shift matrices satisfy $T_1^+ T_2^+ = i T_2^+ T_1^+$. For Adams's two-flavor operator, define the non-zero vector $v \in \mathbb{C}^8$ (indexed by $(x_1, x_2) \in \{0,1,2,3\} \times \{0,1\}$) by
+\begin{equation}\label{eq:u1-zm-vec}
+v(0, 0) = 1,\;\; v(0, 1) = -1,\;\; v(2, 0) = 1,\;\; v(2, 1) = -1, \qquad v(1, x_2) = v(3, x_2) = 0.
+\end{equation}
+Direct evaluation on~\eqref{eq:fiber-T} checks in four lines:
+\begin{itemize}[leftmargin=2em]
+\item $(T_1^+ v)(x_1, x_2) = v(x_1+1, x_2)$ and $(T_1^- v)(x_1, x_2) = v(x_1-1, x_2)$ are identical (since $v$ is $2$-periodic in $x_1$), so $\nabla_1 v = \frac{1}{2}(T_1^+ - T_1^-)v = 0$.
+\item At $x_1 \in \{0, 2\}$, $e^{i\phi x_1} = \pm 1$ is real and $v(x_1, x_2+1) = -v(x_1, x_2)$, so $(T_2^+ v)(x_1, x_2) = -e^{i\phi x_1} v(x_1, x_2) = (T_2^- v)(x_1, x_2)$, hence $\nabla_2 v = 0$.
+\item Therefore $D_{2\mathrm{D}} v = (\eta_1 \nabla_1 + \eta_2 \nabla_2) v = 0$.
+\item Moreover, $(C_2 v)(0, x_2) = -v(0, x_2)$ and $(C_2 v)(2, x_2) = +v(2, x_2)$, so $(C_1 C_2 v)(1, x_2) = \frac{1}{2}((C_2 v)(2, x_2) + (C_2 v)(0, x_2)) = \frac{1}{2}(v(2, x_2) - v(0, x_2)) = 0$ (and identically at $x_1 = 3$); simultaneously $(C_1 v)(1, x_2) = v(0, x_2) = (C_1 v)(3, x_2)$, while $C_2$ multiplies $x_1 = 1$ by $\frac{i + (-i)}{2} = 0$ and $x_1 = 3$ by $\frac{-i + i}{2} = 0$, so $C_2 C_1 v = 0$.
+\end{itemize}
+Thus $D_{2\mathrm{D}} v = 0$ and $C_{12} v = \frac{1}{2}(C_1 C_2 + C_2 C_1) v = 0$ simultaneously, giving $A_{2\mathrm{D}}(r, 1) v = 0$ for every $r > 0$. Taking the $k$-fold tensor product $v^{\otimes k}$ on the decoupled self-dual $\mathrm{U}(1)$ background $\phi_{12} = \dots = \phi_{d-1,d} = \pi/2$ in any even dimension $d = 2k$ gives $D_{\st} v^{\otimes k} = 0$ and $C v^{\otimes k} = (C_{12} \otimes \dots \otimes C_{d-1,d}) v^{\otimes k} = 0$, hence $A_2(r, 1) v^{\otimes k} = 0$ for every $r > 0$ at $\varepsilon = \sqrt{2}$.
+
+For Hoelbling's single-flavor operator $A_1(r, 1)$ in $d = 4$, define the second non-zero vector $w \in \mathbb{C}^8$ on the same $q = 4$ fiber by
+\begin{equation}\label{eq:u1-zm-w}
+w(0, 0) = -1,\quad w(1, 1) = -i,\quad w(2, 0) = +1,\quad w(3, 1) = -i,
+\end{equation}
+and $w = 0$ on the remaining four sites $(0,1), (1,0), (2,1), (3,0)$. Direct evaluation gives:
+\begin{itemize}[leftmargin=2em]
+\item $\nabla_1 w$ vanishes on $(0,0),(0,1),(2,0),(2,1)$ and equals $+1$ at $(1,0)$ and $-1$ at $(3,0)$, while $\eta_2 \nabla_2 w$ vanishes on $(0,0),(0,1),(2,0),(2,1)$ and equals $(-1)^1 \cdot i(-i) = -1$ at $(1,0)$ and $(-1)^3 \cdot (-i)(-i) = +1$ at $(3,0)$; thus $D_{2\mathrm{D}} w = 0$.
+\item $C_1 w$ takes values $-i$ at $(0,1)$ and $(2,1)$ (zero elsewhere), so $C_2 C_1 w$ takes values $-i$ at $(0,0)$ and $+i$ at $(2,0)$; similarly $C_2 w$ takes values $-1$ at $(0,1)$ and $(2,1)$ (since $e^{i\phi\cdot 0} = +1$ and $e^{i\phi\cdot 2} = -1$), so $C_1 C_2 w$ takes values $-1$ at $(1,1)$ and $(3,1)$. Hence $C_{12} w = \frac{1}{2}(C_1 C_2 + C_2 C_1)w$ takes values $(-\frac{i}{2}, -\frac{1}{2}, +\frac{i}{2}, -\frac{1}{2})$ on $((0,0),(1,1),(2,0),(3,1))$, and multiplying by $i\eta_{12}(x) = i(-1)^{x_2}$ gives $(+\frac{1}{2}, +\frac{i}{2}, -\frac{1}{2}, +\frac{i}{2}) = -\frac{1}{2} w$, so $M_{12} w = -\frac{1}{2} w$ identically.
+\end{itemize}
+Taking $w \otimes w \in \mathbb{C}^{64}$ on the decoupled self-dual 4D $\mathrm{U}(1)$ background $\phi_{12} = \phi_{34} = \pi/2$ ($\varepsilon = \sqrt{2}$) gives $D_{\st}(w \otimes w) = 0$ and $M^{(1)}(w \otimes w) = (M_{12}\otimes I + I \otimes M_{34})(w \otimes w) = (-\frac{1}{2} - \frac{1}{2})(w \otimes w) = -(w \otimes w)$, hence $A_1(r, 1)(w \otimes w) = (D_{\st} + r(I + M^{(1)}))(w \otimes w) = 0$ for every $r > 0$ (verified to $< 10^{-13}$ in \texttt{src/lattice\_verification.py}). Combining Sections~\ref{sec:zm-clifford}--\ref{sec:zm-u1} proves Theorem~\ref{thm:zero-modes}.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:locality}}{1.5}: Combes--Thomas Locality and Index Stability}\label{sec:locality}
+
+\subsection{Truncated-Weight Combes--Thomas Estimate (Theorem~\texorpdfstring{\ref{thm:locality}}{1.5}(a))}\label{sec:proof-ct}
+
+Fix two sites $x_0, y_0 \in \Lambda$ and choose a coordinate axis $\mu_* \in \{1, \dots, d\}$ attaining the $\ell_\infty$ distance $|(x_0)_{\mu_*} - (y_0)_{\mu_*}| = \|x_0 - y_0\|_\infty \ge \frac{1}{d}\|x_0 - y_0\|_1$. (On a finite even periodic torus of side $L_{\mu_*}$, $|x_{\mu_*} - (y_0)_{\mu_*}|_{\mathrm{per}}$ denotes the periodic distance on $\mathbb{Z}/L_{\mu_*}\mathbb{Z}$, which is $1$-Lipschitz along $\mu_*$ and independent of all other coordinates.) For any $\mu \in [0, \mu_{\max}(r, u))$ and truncation radius $R > 0$, define the bounded diagonal weight operator
+\begin{equation}\label{eq:wR-def}
+w_R(x) := \mu \min\!\big(|x_{\mu_*} - (y_0)_{\mu_*}|,\; R\big), \qquad (W_R \psi)(x) := e^{w_R(x)} \psi(x).
+\end{equation}
+Because $w_R$ is bounded ($0 \le w_R(x) \le \mu R$), $W_R$ and $W_R^{-1}$ are bounded invertible positive operators on $\mathcal{H}$, avoiding all unbounded-operator domain subtleties. For any bounded operator $B \in \mathcal{B}(\mathcal{H})$, set $B_w := W_R B W_R^{-1}$ and $B_{-w} := W_R^{-1} B W_R$. Note that $(A^\dagger)_w = (A_{-w})^\dagger$, so
+\begin{equation}\label{eq:tilt-sq}
+W_R (A^\dagger A) W_R^{-1} = (A_{-w})^\dagger A_w.
+\end{equation}
+Decompose $A_w = A + \Delta_{\mathrm{even}} + \Delta_{\mathrm{odd}}$ and $A_{-w} = A + \Delta_{\mathrm{even}} - \Delta_{\mathrm{odd}}$, where
+\begin{equation}\label{eq:delta-eo}
+\Delta_{\mathrm{even}} := \frac{1}{2}(A_w + A_{-w}) - A, \qquad \Delta_{\mathrm{odd}} := \frac{1}{2}(A_w - A_{-w}).
+\end{equation}
+By the exact non-commutative $*$-algebra identity (\texttt{combes\_thomas\_hermitian\_cancellation} in Lean~4),
+\begin{equation}\label{eq:ct-cancel}
+\ReOp\big(W_R A^\dagger A W_R^{-1}\big)
+= \frac{1}{2}\Big((A + \Delta_{\mathrm{even}} - \Delta_{\mathrm{odd}})^\dagger(A + \Delta_{\mathrm{even}} + \Delta_{\mathrm{odd}}) + \mathrm{h.c.}\Big)
+= |A + \Delta_{\mathrm{even}}|^2 - |\Delta_{\mathrm{odd}}|^2.
+\end{equation}
+Crucially, the cross terms between $(A + \Delta_{\mathrm{even}})$ and $\Delta_{\mathrm{odd}}$ cancel identically.
+
+Now bound $\|\Delta_{\mathrm{even}}\|_{\op}$ and $\|\Delta_{\mathrm{odd}}\|_{\op}$. Because $w_R(x)$ depends \emph{only} on $x_{\mu_*}$ and satisfies $|w_R(x) - w_R(x \pm \hat{\mu}_*)| \le \mu$:
+\begin{itemize}[leftmargin=2em]
+\item Every diagonal operator ($\eta_\nu$, $\chi_d$, $\eta_{12}$, $\eta_{34}$, $I$) and every shift $T_\nu^\pm$ with $\nu \neq \mu_*$ \emph{commutes identically} with $W_R$.
+\item For $T_{\mu_*}^\pm$, the even and odd tilt differences are diagonal multiplications by $(\cosh(\Delta_\pm w_R) - 1) \in [0, \cosh\mu - 1]$ and $\sinh(\Delta_\pm w_R) \in [-\sinh\mu, \sinh\mu]$ composed with the unitary $T_{\mu_*}^\pm$. Thus $\|\Delta_{\mathrm{even}}(\eta_{\mu_*}\nabla_{\mu_*})\|_{\op} \le \cosh\mu - 1$, $\|\Delta_{\mathrm{odd}}(\eta_{\mu_*}\nabla_{\mu_*})\|_{\op} \le \sinh\mu$, and identically for $C_{\mu_*}$.
+\item In $r M_d^{(2)} = r (-i)^k \chi_d \frac{1}{d!}\sum_{\pi\in S_d} C_{\pi(1)}\cdots C_{\pi(d)}$, the factor $C_{\mu_*}$ occurs \emph{exactly once} in every permutation $\pi$, while all other $d - 1$ factors commute with $W_R$ and have operator norm $\le 1$. Therefore $\|\Delta_{\mathrm{even}}(r M_d^{(2)})\|_{\op} \le r(\cosh\mu - 1)$ and $\|\Delta_{\mathrm{odd}}(r M_d^{(2)})\|_{\op} \le r\sinh\mu$.
+\item In $r M^{(1)} = r(M_{12} + M_{34})$, the axis $\mu_*$ appears in only \emph{one} of the two terms ($M_{12}$ if $\mu_* \in \{1,2\}$, $M_{34}$ if $\mu_* \in \{3,4\}$), and once in each ordering of $C_{\mu_*} C_\nu$. Hence $\|\Delta_{\mathrm{even}}(r M^{(1)})\|_{\op} \le r(\cosh\mu - 1)$ and $\|\Delta_{\mathrm{odd}}(r M^{(1)})\|_{\op} \le r\sinh\mu$.
+\end{itemize}
+By the triangle inequality, for \emph{both} $A = A_2(r, s)$ (every even $d = 2k$) and $A = A_1(r, s)$ ($d = 4$),
+\begin{equation}\label{eq:delta-eo-bounds}
+\|\Delta_{\mathrm{even}}\|_{\op} \le (1 + r)(\cosh\mu - 1), \qquad \|\Delta_{\mathrm{odd}}\|_{\op} \le (1 + r)\sinh\mu.
+\end{equation}
+Notice that $(1+r)(\cosh\mu - 1) + (1+r)\sinh\mu = (1+r)(e^\mu - 1)$. Whenever $0 \le \mu < \mu_{\max}(r, u) = \log(1 + \frac{\sqrt{u}}{1+r})$, we have $(1+r)(\cosh\mu - 1) < (1+r)(e^\mu - 1) < \sqrt{u}$, so $\|A\psi\| \ge \sqrt{u}\|\psi\|$ implies $\|(A + \Delta_{\mathrm{even}})\psi\| \ge (\sqrt{u} - (1+r)(\cosh\mu - 1))\|\psi\|$, and~\eqref{eq:ct-cancel} yields
+\begin{equation}\label{eq:ct-re-lb}
+\ReOp\big(W_R (A^\dagger A + \lambda I) W_R^{-1}\big) \ge \big(u_{\mathrm{eff}}(\mu) + \lambda\big) I \qquad (\forall \lambda \ge 0),
+\end{equation}
+with $u_{\mathrm{eff}}(\mu) = (\sqrt{u} - (1+r)(\cosh\mu - 1))^2 - (1+r)^2\sinh^2\mu > 0$. By the numerical-range resolvent bound $\|Z^{-1}\|_{\op} \le (\inf_{\|\psi\|=1} \ReOp\langle \psi, Z\psi\rangle)^{-1}$, it follows that
+\begin{equation}\label{eq:ct-res-bound}
+\big\|W_R (A^\dagger A + \lambda I)^{-1} W_R^{-1}\big\|_{\op} \le \frac{1}{u_{\mathrm{eff}}(\mu) + \lambda} \qquad (\forall \lambda \ge 0).
+\end{equation}
+Integrating the exact operator identity $(A^\dagger A)^{-1/2} = \frac{1}{\pi}\int_0^\infty (A^\dagger A + \lambda I)^{-1}\,\frac{d\lambda}{\sqrt{\lambda}}$ in operator norm gives
+\begin{equation}\label{eq:ct-int}
+\big\|W_R (A^\dagger A)^{-1/2} W_R^{-1}\big\|_{\op}
+\le \frac{1}{\pi}\int_0^\infty \frac{d\lambda}{\sqrt{\lambda}(u_{\mathrm{eff}}(\mu) + \lambda)}
+= \frac{1}{\sqrt{u_{\mathrm{eff}}(\mu)}}.
+\end{equation}
+Taking the $(x_0, y_0)$ color block (with $R \ge \|x_0 - y_0\|_\infty$, so $w_R(x_0) = \mu\|x_0 - y_0\|_\infty$ and $w_R(y_0) = 0$) yields~\eqref{eq:CT-decay}. For $D_{\so} = I + A G$, writing $W_R A G W_R^{-1} = A_w (W_R G W_R^{-1})$ and noting $\|A_w\|_{\op} \le \|A\|_{\op} + \|\Delta_{\mathrm{even}}\|_{\op} + \|\Delta_{\mathrm{odd}}\|_{\op} \le \|A\|_{\op} + (1+r)(e^\mu - 1)$ immediately gives $\|(D_{\so})_{x_0, y_0}\|_{\op} \le \frac{\|A\|_{\op} + (1+r)(e^\mu - 1)}{\sqrt{u_{\mathrm{eff}}(\mu)}}\,e^{-\mu\|x_0 - y_0\|_\infty}$ for all $x_0 \neq y_0$.
+
+\subsection{Strict Uniform Dominance Over Legendre Rates (Theorem~\texorpdfstring{\ref{thm:locality}}{1.5}(b))}\label{sec:proof-dom}
+
+For $r = 1, s = 1$ in $d = 4$, let $t := \sqrt{u} \in (0, 1]$. Our $\ell_1$ Combes--Thomas rate is $f_{\CT}(t) := \frac{1}{4}\log(1 + \frac{t}{2})$, while the Legendre rate with upper bound $v$ and Manhattan range $\ell$ is $f_{\Leg}(t; v, \ell) := \frac{1}{2\ell}\log\frac{\sqrt{v} + t}{\sqrt{v} - t}$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Adams two-flavor ($\ell = 4$, $v_{\CHZ} = 25$, $v_{\mathrm{sharp}}(\varepsilon) = (\sqrt{4+6\varepsilon}+1)^2 \ge 9$):} Because $f_{\Leg}(t; v, 4)$ is strictly decreasing in $v$, it suffices to compare against $v = 9$ ($\sqrt{v} = 3$). Exponentiating $f_{\CT}(t) > f_{\Leg}(t; 9, 4)$ by $8$ yields the equivalent polynomial inequality
+\begin{equation}\label{eq:dom-2f-proof}
+\left(1 + \frac{t}{2}\right)^2 > \frac{3 + t}{3 - t} \iff (2 + t)^2(3 - t) > 4(3 + t) \iff t(4 - t - t^2) > 0,
+\end{equation}
+which holds strictly for every $t \in (0, 1]$ (since $4 - t - t^2 \ge 2 > 0$). Thus $f_{\CT}(t) > f_{\Leg}(t; v_{\mathrm{sharp}}, 4) > f_{\Leg}(t; v_{\CHZ}, 4)$ on the entire admissible domain, with limiting ratios $\lim_{t \to 0^+} f_{\CT}(t)/f_{\Leg}(t; 9, 4) = 3/2 = 1.500$ and $\lim_{t \to 0^+} f_{\CT}(t)/f_{\Leg}(t; 25, 4) = 5/2 = 2.500$.
+\item \emph{Hoelbling single-flavor ($\ell = 2$, $v_{\CHZ} = 49$, $v_{\mathrm{sharp}}(\varepsilon) = (\sqrt{4+6\varepsilon}+3)^2 \ge 25$):} Exponentiating $f_{\CT}(t) > f_{\Leg}(t; 25, 2)$ by $4$ gives the equivalent polynomial inequality
+\begin{equation}\label{eq:dom-1f-proof}
+1 + \frac{t}{2} > \frac{5 + t}{5 - t} \iff (2 + t)(5 - t) > 2(5 + t) \iff t(1 - t) > 0,
+\end{equation}
+which holds strictly for every $t \in (0, 1)$ (in particular, $u_{1\mathrm{f}}^{\mathrm{poly}}(1, 1; \varepsilon, 0) \le c_0 = \frac{3-\sqrt{2}}{2} < 1$, giving $t \le \sqrt{c_0} \approx 0.8904$ and strict ratio $\ge 1.0229\times$ even at $\varepsilon = 0$, growing monotonically to $5/4 = 1.250$ against $v_0 = 25$ and to $\sqrt{v_{\mathrm{sharp}}(\varepsilon)}/4$ against $v_{\mathrm{sharp}}(\varepsilon)$ as $u \to 0^+$; for $v_{\CHZ} = 49$, $(2+t)(7-t) - 2(7+t) = t(3 - t) \ge 2t > 0$ on all $t \in (0, 1]$, with ratio in $[1.439, 1.750)$ on $t \in (0, \sqrt{c_0}]$ and in $[1.409, 1.750)$ on all $t \in (0, 1]$).
+\end{itemize}
+Because $f_{\Leg}(t; v, \ell)$ is strictly decreasing in $v$,~\eqref{eq:dom-2f-proof}--\eqref{eq:dom-1f-proof} establish strict uniform dominance across the entire admissible domain for both operators.
+
+\subsection{Lipschitz Continuity and Index Stability (Theorem~\texorpdfstring{\ref{thm:locality}}{1.5}(c))}\label{sec:proof-lip}
+
+Let $U, U'$ satisfy $A(U)^\dagger A(U) \ge u I$ and $A(U')^\dagger A(U') \ge u I$ ($u > 0$), and set $\delta_{\mathrm{link}} := \sup_{x,\mu}\|U_\mu(x) - U_\mu'(x)\|_{\op}$. For each $\mu$, $\|T_\mu^\pm(U) - T_\mu^\pm(U')\|_{\op} \le \delta_{\mathrm{link}}$, hence $\|C_\mu(U) - C_\mu(U')\|_{\op} \le \delta_{\mathrm{link}}$ and $\|\nabla_\mu(U) - \nabla_\mu(U')\|_{\op} \le \delta_{\mathrm{link}}$. Telescoping each product $B_\pi = C_{\pi(1)}\cdots C_{\pi(d)}$ ($d$ factors) gives $\|M_d^{(2)}(U) - M_d^{(2)}(U')\|_{\op} \le d\,\delta_{\mathrm{link}}$, so $\|A_2(U) - A_2(U')\|_{\op} \le d(1+r)\,\delta_{\mathrm{link}}$. Similarly, $\|M_{12}(U) - M_{12}(U')\|_{\op} \le 2\delta_{\mathrm{link}}$ and $\|M_{34}(U) - M_{34}(U')\|_{\op} \le 2\delta_{\mathrm{link}}$, so $\|A_1(U) - A_1(U')\|_{\op} \le 4(1+r)\,\delta_{\mathrm{link}}$.
+
+Because $H(U) := \epsilon A(U)$ is self-adjoint with $H(U)^2 = A(U)^\dagger A(U) \ge u I$, the sign function admits the symmetric principal-value and absolutely norm-convergent Bochner integral representations
+\begin{equation}\label{eq:sgn-int}
+\sgn(H) = \frac{1}{\pi}\,\mathrm{p.v.}\!\int_{-\infty}^\infty (H - i\omega I)^{-1}\,d\omega = \frac{2}{\pi}\int_0^\infty H(H^2 + \omega^2 I)^{-1}\,d\omega.
+\end{equation}
+Using the resolvent identity $(H - i\omega)^{-1} - (H' - i\omega)^{-1} = -(H - i\omega)^{-1}(H - H')(H' - i\omega)^{-1}$ (whose integrand decays as $O(\omega^{-2})$ and is therefore absolutely norm-convergent) and $\|(H - i\omega)^{-1}\|_{\op} \le (u + \omega^2)^{-1/2}$, we obtain
+\begin{align}
+\|D_{\so}(U) - D_{\so}(U')\|_{\op} &= \|\sgn(H(U)) - \sgn(H(U'))\|_{\op} \nonumber\\
+&\le \frac{\|H(U) - H(U')\|_{\op}}{\pi}\int_{-\infty}^\infty \frac{d\omega}{u + \omega^2}
+= \frac{\|A(U) - A(U')\|_{\op}}{\sqrt{u}} \le \frac{L_A(d, r)}{\sqrt{u}}\,\delta_{\mathrm{link}}, \label{eq:lip-proof}
+\end{align}
+proving~\eqref{eq:lip}. On any finite even periodic torus, $\ind(D_{\so}(U)) = -\frac{1}{2}\Tr(\sgn H(U))$ is an integer-valued continuous function of $U$ on the admissible domain, hence constant on every connected component. In particular, whenever $\delta_{\mathrm{link}} < 2\sqrt{u}/L_A(d, r)$,~\eqref{eq:lip-proof} gives $\|\sgn(H(U)) - \sgn(H(U'))\|_{\op} < 2$; since any two Hermitian involutions $J_1, J_2$ with $\|J_1 - J_2\|_{\op} < 2$ are unitarily equivalent (via the invertible intertwiner $W = I + J_1 J_2$ satisfying $J_1 W = W J_2$), $\Tr(\sgn H(U)) = \Tr(\sgn H(U'))$ and $\ind(D_{\so}(U)) = \ind(D_{\so}(U'))$. This completes the proof of Theorem~\ref{thm:locality}.
+
+\section{Formal and Computational Verification Concordance}\label{sec:verification}
+
+All algebraic identities, counterexamples, and numerical certificates are independently verified across four clearly delineated layers in the companion repository \url{https://github.com/lluiseriksson/staggered-overlap-spectral-bounds-lean4} (tag \texttt{v1.0.0}):
+\begin{enumerate}[label=\textbf{Layer~\arabic*:},leftmargin=4.2em]
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 (\texttt{lean/\allowbreak Staggered\allowbreak Overlap15/}):} 24 audited theorems in \texttt{lean/\allowbreak Audit\allowbreak Axioms.lean} (raw \texttt{\#print axioms} log in \texttt{lean/audit\_axioms\_output.txt}, plus ring helpers in \texttt{Basic.lean}) across four modules (\texttt{Basic}, \texttt{Hadamard\allowbreak Parseval}, \texttt{Polynomial\allowbreak Sqrt}, \texttt{Admissibility\allowbreak Certs}) compile cleanly under \texttt{lake build --wfail} (zero warnings, zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.\allowbreak choice}, zero \texttt{native\_\allowbreak decide}; 14 completely axiom-free and 10 strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$). Specifically, Lean~4 machine-checks: (i) 12 main non-commutative $*$-ring identities plus 3 algebraic building blocks (\texttt{parallelogram\_2}, \texttt{comm\_shift\_one}, \texttt{defect\_from\_shift}) over arbitrary \texttt{StarRing R} (doubled scalar-free Hadamard--Parseval~\eqref{eq:HP-id}, list operator convexity~\eqref{eq:op-conv-proof}, list telescoping SOS~\eqref{eq:telesc-proof}, the double commutator~\eqref{eq:dbl-comm}, one-sided and symmetric degree-1 polynomial square-root~\eqref{eq:deg1-sqrt}, Hoelbling expansion~\eqref{eq:ho-expand}, four-term and symmetric $[C_{12}, C_{34}]$ commutator expansions~\eqref{eq:prod2-tele}--\eqref{eq:C12C34-expand}, and Combes--Thomas Hermitian-part cancellation~\eqref{eq:ct-cancel}); (ii) 6 universal homogenized integer algebraic identities/inequalities over $\mathbb{Z}$ (homogenized AM-GM floor~\eqref{eq:amgm-exact}, cleared-denominator Young $s$-shift~\eqref{eq:young-s}, Clifford plaquette scalar polynomial identities~\eqref{eq:clifford-plaq}) plus 2 standalone integer Cauchy--Schwarz bounds (\texttt{cauchy\_schwarz\_2/4}); and (iii) 1 exact integer-scaled $3 \times 3$ PSD matrix obstruction~\eqref{eq:3x3-cert} ($V_{1,2} = -1/165000$, certifying ratio $< -1.13$). Interval-partition positivity of $u_{2\mathrm{f}}, u_{1\mathrm{f}}$ is certified in Layers~2--3 (not in Lean), and analytic Hilbert-space steps (complex $1/(2i)$ rescaling, spectral theorem, Jensen concavity, Bochner/resolvent integrals, infinite-lattice limits) are proved in Sections~\ref{sec:audit}--\ref{sec:locality}.
+\item \textbf{AST-enforced zero-float rational verifier (\texttt{src/exact\_\allowbreak certificates.py}):} Verified \texttt{AST=(0,0,0)} (zero float literals, zero \texttt{float()} calls, zero floating-point library imports; uses \texttt{fractions.\allowbreak Fraction} and integer-only \texttt{math.\allowbreak isqrt} and \texttt{math.\allowbreak factorial}). Independently computes $\sigma_d^2$ via Mahonian DP recursion up to $d = 8$ (explicitly distinguishing general $Q_2^{\mathrm{gen}} = 5/4$ from sharpened $Q_2 = 1/2$) and certifies strictly positive spectral margins on exact rational partitions of $[0, d]$: $201$ intervals at $\varepsilon = 41/100$ for 2D Adams, and $1001$ intervals each at $\varepsilon = 127/2000$ (4D Adams $s = 1$), $\varepsilon = 484/10000$ (4D Adams $s \in \{1/2, 3/2\}$), and $\varepsilon = 577/10000$ (4D Hoelbling $s = 1$).
+\item \textbf{85-digit interval audit (\texttt{src/interval\_audit.py}):} Uses outward-rounded \texttt{mpmath.iv} interval arithmetic on a uniform $600$-interval partition of $[0, 1]$ plus $[1, d]$ across all blocks to certify every entry of Table~\ref{tab:thresholds} (recording exact branch, $(\lambda, \mu)$, and positive margin in \texttt{certs/\hspace{0pt}interval\_\hspace{0pt}audit.json}) and strict Combes--Thomas $\ell_1$ locality dominance across the admissible domain.
+\item \textbf{Finite-lattice and regression suite (\texttt{src/lattice\_\allowbreak verification.py}, \texttt{tests/test\_\allowbreak suite.py}):} Verifies all counterexamples of Table~\ref{tab:chz-errors} (including the two-site analytic bound~\eqref{eq:2site-neg}, the $4^4$-torus factorization~\eqref{eq:v4-factor}, and aligned $V_{1,2} = -1/165000$ witness), all $\mathrm{SU}(4)$, $\mathrm{SU}(2)$, and $\mathrm{U}(1)$ zero modes (for both $A_2$ and $A_1$) to $< 10^{-12}$, cross-block consistency of \texttt{interval\_\allowbreak audit.json}, the \texttt{AST=(0,0,0)} zero-float check, and random admissible $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ lattice bounds on $L = 4$ periodic $4$-tori (comparing measured $\lambda_{\min}$ directly against Theorem~\ref{thm:admissibility}'s lower bounds $u_{2\mathrm{f}}, u_{1\mathrm{f}}$ and sharpened upper bounds, with $\lambda_{\max}(A_2^\dagger A_2) > 4$) under \texttt{pytest -v -W error}.
+\end{enumerate}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+We have identified and resolved four mathematical defects in the published locality proof~\cite{CHZ2022} for Adams and Hoelbling staggered overlap Dirac operators, establishing the first gap-free non-commutative spectral lower bounds and strictly positive admissibility thresholds across every $r > 0$ and every $s \in (0, 2)$. For 4D Adams two-flavor, our gap-free threshold $\varepsilon < 0.063528$ exceeds CHZ's published (unproved) value $1/27$ by $1.715\times$ at $(r, s) = (1, 1)$, by $5.23\times$ at $s \in \{1/2, 3/2\}$, and by $4.59\times$ and $4.68\times$ at the $r > 1$ sample points $(1.5, 0.25)$ and $(2.0, 0.5)$; for 4D Hoelbling single-flavor, we establish the first gap-free threshold $\varepsilon < 0.057715$ at $(r, s) = (1, 1)$ (within $7.7\%$ of CHZ's unproved $1/16$, $1.385\times$ above their sum-restored triangle value $1/24$, and exceeding CHZ's published formula by $1.16\times$--$4.31\times$ at the six certified off-center parameter points of Table~\ref{tab:thresholds}). Alongside sharpened upper spectral bounds (up to $2.6\times$ tighter), exact $\mathrm{SU}(2^k)/\mathrm{SU}(2)$ Clifford and $\mathrm{U}(1)$ $\phi = \pi/2$ zero-mode brackets for both operators, and a $v$-independent single-axis Combes--Thomas locality bound that strictly dominates both the original and sharpened Legendre $\ell_1$ rates uniformly across the admissible domain, this puts the locality and index theory of staggered overlap fermions on a rigorous operator-algebraic foundation.
+
+Closing the remaining gap in the brackets~\eqref{eq:headline-brackets} ($0.0635 < \varepsilon_*^{(2\mathrm{f})}(4,1,1) \le \sqrt{2}$ and $0.0577 < \varepsilon_*^{(1\mathrm{f})}(1,1) \le 1$) remains an attractive open problem. In particular, determining whether a direct chiral-plaquette unitary equivalence (analogous to the Wilson--Dirac decomposition) exists for the multi-hop staggered Wilson terms $M_d^{(2)}$ and $M^{(1)}$, or whether inhomogeneous site-staggered gauge fields genuinely saturate a larger linear slope in $\varepsilon$, would clarify the sharp admissibility boundary of staggered chiral fermions.
+
+\begin{thebibliography}{99}
+
+\bibitem{Adams2010}
+D.~H. Adams,
+\emph{Theoretical foundation for the index theorem on the lattice with staggered fermions},
+Phys.\ Rev.\ Lett.\ \textbf{104} (2010), 141602, \texttt{arXiv:0912.2850}.
+
+\bibitem{Adams2011}
+D.~H. Adams,
+\emph{Pairs of chiral quarks on the lattice from staggered fermions},
+Phys.\ Lett.\ B \textbf{699} (2011), 394--397, \texttt{arXiv:1008.2833}.
+
+\bibitem{CHZ2022}
+N.~Chreim, C.~Hoelbling, and C.~Zielinski,
+\emph{Locality of staggered overlap operators},
+Phys.\ Rev.\ D \textbf{106} (2022), 094509, \texttt{arXiv:2203.06116v2}.
+
+\bibitem{Farforovskaya1972}
+Yu.~B. Farforovskaya,
+\emph{An example of a Lipschitzian function of selfadjoint operators that yields a nonnuclear increase under a nuclear perturbation},
+Zap.\ Nauchn.\ Sem.\ LOMI \textbf{30} (1972), 146--153.
+
+\bibitem{GinspargWilson1982}
+P.~H. Ginsparg and K.~G. Wilson,
+\emph{A remnant of chiral symmetry on the lattice},
+Phys.\ Rev.\ D \textbf{25} (1982), 2649--2657.
+
+\bibitem{HJL1999}
+P.~Hern\'andez, K.~Jansen, and M.~L\"uscher,
+\emph{Locality properties of Neuberger's lattice Dirac operator},
+Nucl.\ Phys.\ B \textbf{552} (1999), 363--378, \texttt{arXiv:hep-lat/9808010}.
+
+\bibitem{Hoelbling2011}
+C.~Hoelbling,
+\emph{Single flavor staggered fermions},
+Phys.\ Lett.\ B \textbf{696} (2011), 422--425, \texttt{arXiv:1009.5362}.
+
+\bibitem{HoelblingZielinski2016}
+C.~Hoelbling and C.~Zielinski,
+\emph{Spectral properties and chiral symmetry violations of (staggered) domain wall fermions in the Schwinger model},
+Phys.\ Rev.\ D \textbf{94} (2016), 014501, \texttt{arXiv:1602.08432}.
+
+\bibitem{Kittaneh1985}
+F.~Kittaneh,
+\emph{On Lipschitz functions of normal operators},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{94} (1985), 416--418.
+
+\bibitem{Neuberger1998}
+H.~Neuberger,
+\emph{Exactly massless quarks on the lattice},
+Phys.\ Lett.\ B \textbf{417} (1998), 141--144, \texttt{arXiv:hep-lat/9707022}.
+
+\bibitem{Neuberger2000}
+H.~Neuberger,
+\emph{Bounds on the Wilson Dirac operator},
+Phys.\ Rev.\ D \textbf{61} (2000), 085015, \texttt{arXiv:hep-lat/9911004}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+name = "StaggeredOverlap15"
+version = "1.0.0"
+defaultTargets = ["StaggeredOverlap15"]
+
+[[lean_lib]]
+name = "StaggeredOverlap15"

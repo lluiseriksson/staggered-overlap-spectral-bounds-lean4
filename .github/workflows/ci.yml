@@ -1,0 +1,43 @@
+name: Verify Lean 4 and Python Certificates
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          cd lean && "$HOME/.elan/bin/elan" show
+
+      - name: Build Pure-Init Lean 4.36.0 and Audit Axioms
+        run: |
+          cd lean
+          lake build --wfail
+          python3 check_axioms.py
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Layers 2-4 Verification and Strict Pytest
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 src/exact_certificates.py
+          python3 src/interval_audit.py
+          python3 src/lattice_verification.py
+          pytest -v -W error
